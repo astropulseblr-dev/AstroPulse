@@ -10,7 +10,7 @@
  "apkSizeBytes": 1584973,
  "releaseReady": true,
  "notes": "Web 7.0.12 + native v7.1/code62: All Tools fix (openAllTools, Dasha apDtTab), app HOME astropulsema.vercel.app one site, updated APK download visible in Help/update card.",
- "webVersion": "7.0.12",
+ "webVersion": "7.0.13",
  "nativeApkVersionName": "7.1",
  "nativeApkVersionCode": 62,
  "latestNativeApkVersionName": "7.1",

@@ -650,19 +650,20 @@ async function apGateHelpDownload(){
   const ok=await apVerifyRelease(j);
   try{const dg=card.querySelector('.apVersionDiag');if(dg){const iv=(typeof apInstalledVersion=='function')?apInstalledVersion():null;dg.textContent='Web v'+(window.AP_WEB_VERSION||'')+' \u00B7 App '+(iv?('v'+iv.name+(iv.code?' ('+iv.code+')':'')):'\u2014')+' \u00B7 Server: '+(j&&j.releaseReady===true?'Connected':'Error')+' v'+apNativeApkName(j)+' ('+apNativeApkCode(j)+')';dg.style.display='block'}}catch(e){}
   delete card.dataset.apGateBusy;card.style.display='';card.dataset.apGateOk='1';
-  if(ok){card.querySelectorAll('button,a[data-apk-url]').forEach(b=>{b.dataset.apkUrl=(j.apkUrl||j.downloadUrl);b.dataset.apkVersion=apNativeApkName(j);b.dataset.apkCode=apNativeApkCode(j);if(b.tagName=='A'){b.href=(j.apkUrl||j.downloadUrl);b.setAttribute('download','AstroPulse-v'+apNativeApkName(j)+'.apk')}});window.__apLatestNativeCode=apNativeApkCode(j);window.__apLatestNativeName=apNativeApkName(j)}
+  if(ok){card.querySelectorAll('button,a[data-apk-url]').forEach(b=>{b.dataset.apkUrl=(j.apkUrl||j.downloadUrl);b.dataset.apkVersion=apNativeApkName(j);b.dataset.apkCode=apNativeApkCode(j);b.dataset.apkSha256=j.apkSha256||'';b.dataset.apkSizeBytes=j.apkSizeBytes||'';b.dataset.releaseReady=String(j.releaseReady===true);if(b.tagName=='A'){b.href=(j.apkUrl||j.downloadUrl);b.setAttribute('download','AstroPulse-v'+apNativeApkName(j)+'.apk')}});window.__apLatestNativeCode=apNativeApkCode(j);window.__apLatestNativeName=apNativeApkName(j)}
  }catch(e){const card=document.querySelector('.helpDownloadCard');if(card){delete card.dataset.apGateBusy;card.style.display='';card.dataset.apGateOk='1'}}}
 setInterval(()=>{if(document.querySelector('.helpDownloadCard'))apGateHelpDownload()},5000);
 let apUpdateDownloadInFlight=false;
 async function apShowUpdateDownload(){if(!apIsUpdatePage())return;/* ?update=1 is the explicit download page (older APK opens it in external browser too): show download here; the auto prompt stays APK-only in apCheckUpdate. Same/newer installed version hides it below. */apDedupeUpdateBanners();if(document.getElementById('apUpdateSection')||apUpdateDownloadInFlight)return;apUpdateDownloadInFlight=true;try{
 let j=null;try{j=await apFetchVersion()}catch(e){}
-if(!j||j.releaseReady!==true||apUpdateAlreadyInstalled(j)||!(apNativeApkCode(j)>(apInstalledCode()||0))){apHideUpdateBanner();return}if(!(await apVerifyRelease(j)))return; /* unverified: show nothing */
+const apUpdMsg=(apUpdateAlreadyInstalled(j)||(apInstalledCode()&&apNativeApkCode(j)&&apNativeApkCode(j)<=apInstalledCode()))?'You are already using the latest updated version (v'+(apNativeApkName(j)||'')+') \u2705':'Update download is not available right now. Please try again later.';
+if(!j||j.releaseReady!==true||apUpdateAlreadyInstalled(j)||!(apNativeApkCode(j)>(apInstalledCode()||0))||!(await apVerifyRelease(j))){const m=document.createElement('div');m.id='apUpdateSection';m.setAttribute('role','status');m.style.cssText='margin:12px;padding:18px;background:#141d52;border:2px solid #f2c94c;border-radius:18px;color:#f5edd8;text-align:center;position:relative;z-index:9998';m.textContent=apUpdMsg;const a0=document.getElementById('app');if(a0&&a0.parentNode)a0.parentNode.insertBefore(m,a0);else document.body.appendChild(m);return}
 const d=document.createElement('div');d.id='apUpdateSection';
 d.style.cssText='margin:12px;padding:20px;background:#141d52;border:3px solid #f2c94c;border-radius:18px;color:#f5edd8;box-shadow:0 0 0 4px rgba(242,201,76,.35),0 10px 30px #000;text-align:center;position:relative;z-index:9998';
 let head='New AstroPulse update available',ready='Latest version '+(apNativeApkName(j)||'')+' is ready. Download and install the updated app. No uninstall needed \u2014 install over the old app.',dl='Update & Install App (v'+(apNativeApkName(j)||'7.0')+')';
 try{head=t('updateAvailable')||head;ready=fmt('updateReady',{version:digits(apNativeApkName(j)||'')})||ready;if(typeof htxt=='function'){const a=htxt('appUpdateInstallApp');if(a&&a!=='appUpdateInstallApp')dl=a+' (v'+(apNativeApkName(j)||'7.0')+')'}}catch(e){}
 d.innerHTML='<b style="color:#f2c94c;font-size:20px">'+head+'</b><p>'+ready+'</p>'
-+'<button id="apUpdateDownload" type="button" data-apk-url="'+(j.apkUrl||j.downloadUrl)+'" data-apk-version="'+apNativeApkName(j)+'" data-apk-code="'+apNativeApkCode(j)+'" style="font-size:18px;padding:14px 22px;outline:3px solid #f2c94c;outline-offset:3px;pointer-events:auto;touch-action:manipulation" onclick="return triggerApkDownload(this)">'+dl+'</button><p class="apApkStatus" role="status" style="display:none;margin:10px 0 0;font-weight:600"></p>';
++'<button id="apUpdateDownload" type="button" data-apk-url="'+(j.apkUrl||j.downloadUrl)+'" data-apk-version="'+apNativeApkName(j)+'" data-apk-code="'+apNativeApkCode(j)+'" data-apk-sha256="'+(j.apkSha256||'')+'" data-apk-size-bytes="'+(j.apkSizeBytes||'')+'" data-release-ready="true" style="font-size:18px;padding:14px 22px;outline:3px solid #f2c94c;outline-offset:3px;pointer-events:auto;touch-action:manipulation" onclick="return triggerApkDownload(this)">'+dl+'</button><p class="apApkStatus" role="status" style="display:none;margin:10px 0 0;font-weight:600"></p>';
 apDedupeUpdateBanners();if(document.getElementById('apUpdateSection'))return;
 const app=document.getElementById('app');
 if(app&&app.parentNode)app.parentNode.insertBefore(d,app);else document.body.appendChild(d);
@@ -670,7 +671,7 @@ apDedupeUpdateBanners();
 try{d.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
 }finally{apUpdateDownloadInFlight=false}}
 let apUpdatePromptInFlight=false;
-async function apCheckUpdate(){if(!isUserLoggedIn())return;if(apIsUpdatePage())return;apDedupeUpdateBanners();if(document.getElementById('apUpdatePrompt')||apUpdatePromptInFlight)return;const installedCode=apInstalledCode();if(installedCode===null){apHideUpdateBanner();return}apUpdatePromptInFlight=true;
+async function apCheckUpdate(){if(!isUserLoggedIn())return;try{const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName||''))return;if(document.querySelector('.modalOverlay'))return}catch(e){}if(apIsUpdatePage())return;apDedupeUpdateBanners();if(document.getElementById('apUpdatePrompt')||apUpdatePromptInFlight)return;const installedCode=apInstalledCode();if(installedCode===null){apHideUpdateBanner();return}apUpdatePromptInFlight=true;
 try{const j=await apFetchVersion();
 if(!apIsAndroidApp()||j.releaseReady!==true||apUpdateAlreadyInstalled(j)||!(apNativeApkCode(j)>installedCode)){apHideUpdateBanner();return}
 if(!(await apVerifyRelease(j)))return; /* never prompt for unverified APK */
@@ -679,9 +680,8 @@ if(Date.now()<later)return;
 apDedupeUpdateBanners();if(document.getElementById('apUpdatePrompt'))return;
 const d=document.createElement('div');d.id='apUpdatePrompt';
 d.style.cssText='position:fixed;top:76px;left:12px;right:12px;z-index:9999;background:#141d52;border:2px solid #f2c94c;border-radius:16px;padding:16px;color:#f5edd8;box-shadow:0 10px 30px #000';
-d.innerHTML='<b style="color:#f2c94c">'+t('updateAvailable')+'</b><p>'+fmt('updatePrompt',{version:digits(apNativeApkName(j))})+'</p><button id="apUpdateNow">'+t('updateNow')+'</button> <button class="ghost" id="apLater">'+t('later')+'</button>';
+d.innerHTML='<b style="color:#f2c94c">'+t('updateAvailable')+'</b><p>'+fmt('updatePrompt',{version:digits(apNativeApkName(j))})+'</p><button id="apUpdateNow" type="button" data-apk-url="'+(j.apkUrl||j.downloadUrl)+'" data-apk-version="'+apNativeApkName(j)+'" data-apk-code="'+apNativeApkCode(j)+'" data-apk-sha256="'+(j.apkSha256||'')+'" data-apk-size-bytes="'+(j.apkSizeBytes||'')+'" data-release-ready="true" onclick="return triggerApkDownload(this)">'+t('updateNow')+'</button> <button class="ghost" id="apLater">'+t('later')+'</button><p class="apApkStatus" role="status" style="display:none;margin:10px 0 0;font-weight:600"></p>';
 document.body.appendChild(d);apDedupeUpdateBanners();
-document.getElementById('apUpdateNow').onclick=()=>{d.remove();navTo(page,{update:true})};
 document.getElementById('apLater').onclick=()=>{localStorage.setItem('ap_update_later_until',Date.now()+10*60*1000);d.remove()};
 }catch(e){}finally{apUpdatePromptInFlight=false}}
 try{sessionStorage.removeItem('ap_update_later')}catch(e){}
@@ -691,7 +691,7 @@ try{sessionStorage.removeItem('ap_update_later')}catch(e){}
    no-cache, must-revalidate, so the reload always gets the newest site).
    No banner, no download prompt — webVersion changes NEVER show the APK
    update banner. A session guard prevents any reload loop. */
-const AP_WEB_VERSION='7.0.11';window.AP_WEB_VERSION=AP_WEB_VERSION;
+const AP_WEB_VERSION='7.0.13';window.AP_WEB_VERSION=AP_WEB_VERSION;
 function apWebVerCmp(a,b){const pa=String(a||'0').split('.'),pb=String(b||'0').split('.');for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(+pa[i]||0)-(+pb[i]||0);if(d)return d}return 0}
 let apWebCheckAt=0;
 async function apSilentWebUpdateCheck(){try{

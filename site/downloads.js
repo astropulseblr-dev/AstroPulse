@@ -46,7 +46,7 @@ function updateJob(job,patch){Object.assign(job,patch||{});job.updatedAt=Date.no
 function clearTimer(id){if(timers[id]){clearTimeout(timers[id]);delete timers[id]}}
 function armTimeout(job){
  clearTimer(job.jobId);
- var remain=60000-(Date.now()-(job.startedAt||Date.now()));
+ var remain=180000-(Date.now()-(job.startedAt||Date.now()));
  timers[job.jobId]=setTimeout(function(){
    if(job.status!=='active')return;
    var r=runtime[job.jobId];if(r){r.timedOut=true;try{r.controller&&r.controller.abort()}catch(e){}try{window.AstroAndroid&&window.AstroAndroid.cancelDownload&&window.AstroAndroid.cancelDownload(job.jobId)}catch(e){}}
@@ -162,7 +162,7 @@ window.closeDownloadsModal=function(){if(typeof apModalClose=='function')apModal
  window.downloadsQueue.forEach(function(j){
    if(j.status!=='active')return;
    var age=Date.now()-(j.startedAt||j.createdAt||0);
-   if(window.AstroAndroid&&age<60000){armTimeout(j)}
+   if(window.AstroAndroid&&age<180000){armTimeout(j)}
    else{j.status='failed';j.phase='failed';j.error=tx(16);changed=true}
  });
  if(changed)save();

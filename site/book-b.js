@@ -330,8 +330,10 @@ window.downloadFullJatakaPdf=function(btn){
   var busy=bkPdfBusyFresh(ident.fileKey);
   if(busy){
     var existing=(window.downloadsQueue||[]).find(function(j){return j.jobId===busy.jobId});
-    if(existing&&existing.status==='active')return existing;
-    if(busy.jobId)return null;
+    if(existing&&existing.status==='active'){if(typeof openDownloadsModal=='function')openDownloadsModal();return existing}
+    // Stale lock from a failed/cancelled/timed-out job must never make
+    // the Download button silently do nothing: clear it and proceed.
+    delete window.__pdfBusy[ident.fileKey];
   }
   var active=(window.downloadsQueue||[]).find(function(j){
     return j.status==='active'&&(j.fileKey===ident.fileKey||j.fileName===ident.fileName);
@@ -342,6 +344,9 @@ window.downloadFullJatakaPdf=function(btn){
     :null;
   if(job)window.__pdfBusy[ident.fileKey]={jobId:job.jobId,at:Date.now()};
   if(typeof showToast=='function')showToast(BK_DOWNLOADING[(typeof lang!=='undefined'?lang:'en')]||BK_DOWNLOADING.en,'success');
+  // Show the queue immediately so the tap is visibly registered in
+  // My Downloads even before the first native/API progress callback.
+  if(job&&typeof openDownloadsModal=='function')openDownloadsModal();
   return job;
 };
 bkEnsureDefs();

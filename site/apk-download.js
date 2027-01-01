@@ -18,6 +18,8 @@
 const AP_VERIFIED_APK_URL='https://astropulseblr.pages.dev/AstroPulse-v7.1.apk';
 const AP_VERIFIED_APK_VERSION='7.1';
 const AP_VERIFIED_APK_CODE=62;
+const AP_VERIFIED_APK_SHA256='26c50be3e6d388bddf1ee76424a157327791db042c227e0d518f070d823abc78';
+const AP_VERIFIED_APK_SIZE=1584973;
 const AP_APK_HOST='https://astropulseblr.pages.dev'; /* interim verified binary host until astropulsema deploy serves v7.1; revert then */
 function apAbsApkUrl(url){
  try{
@@ -85,7 +87,15 @@ window.triggerApkDownload=function(btn,url,version){
   url=apAbsApkUrl(url||(btn&&btn.dataset&&btn.dataset.apkUrl)||(btn&&btn.getAttribute&&btn.getAttribute('href')));
   version=String(version||(btn&&btn.dataset&&btn.dataset.apkVersion)||AP_VERIFIED_APK_VERSION);
   apApkVersion=version;
-  if(btn&&btn.dataset&&!btn.dataset.apkCode)btn.dataset.apkCode=AP_VERIFIED_APK_CODE;
+  /* Metadata gate: never offer a broken download. Stamped metadata must
+     be releaseReady with valid SHA-256/size; unstamped Help button uses
+     the verified constants above. */
+  try{const ds=(btn&&btn.dataset)||{};
+   const sha=ds.apkSha256||AP_VERIFIED_APK_SHA256, size=+(ds.apkSizeBytes||AP_VERIFIED_APK_SIZE);
+   if(ds.releaseReady==='false'||!/^[0-9a-f]{64}$/i.test(sha)||!(size>1000000)){
+    const m=apApkTxt('appDownloadFailed','APK download failed. Please check internet and tap Update again.');
+    apSetApkStatus(btn,m);if(typeof toast==='function')toast(m);return false}
+  }catch(e){}  if(btn&&btn.dataset&&!btn.dataset.apkCode)btn.dataset.apkCode=AP_VERIFIED_APK_CODE;
   const inApp=!!(window.AstroAndroid||apApkInstalled());
   if(inApp){
    const inst=apApkInstalled();
