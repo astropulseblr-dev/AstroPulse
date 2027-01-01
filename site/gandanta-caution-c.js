@@ -116,6 +116,13 @@ function gdcDayScore(ctx,off){
   if(gdcOrb(lon,mb)<=3)hits.push({planet:name,lon,sign,target:'mrityuSelf',
    targetLon:mb,orb:gdcOrb(lon,mb),aspect:1,core:true,house:gdcHouse(ctx.lagna,sign)});
  });
+ // Dedupe identical triggers: same planet/aspect hitting targets at the
+ // same longitude (e.g. natal Lagna and 1st-house cusp) is ONE trigger.
+ const seenHit={};
+ for(let i=hits.length-1;i>=0;i--){const h=hits[i];
+  const key=h.planet+'|'+h.aspect+'|'+Math.round(h.targetLon*2)/2;
+  if(seenHit[key]){if(h.core&&!seenHit[key].core)seenHit[key]=h;hits.splice(i,1)}
+  else seenHit[key]=h}
  const coreHits=hits.filter(h=>h.core);
  const kharaHits=hits.filter(h=>(h.target==='khara'||h.target==='nav64')&&h.orb<=1.5);
  const layer2=coreHits.length>0, layer3=kharaHits.length>0;
@@ -157,14 +164,14 @@ function gdcDayScore(ctx,off){
  const layerCount=layers.filter(Boolean).length;
  // Category strictly from what was actually hit (never guessed)
  const hitPlanets=[...new Set(hits.map(h=>h.planet))];
+ const catVote={};
+ const vote=(c,h,w)=>{const k=c+'|'+h.planet;if(catVote[k]||cat[c]>=3)return;catVote[k]=1;cat[c]+=w}; // cap: category strength is evidence presence, not hit count
  hits.forEach(h=>{
-  if(['lord4','venus','d16fourth','house4'].includes(h.target))cat.vehicle+=3;
-  if(['lagna','house1','house6','house8','khara','nav64','mrityuLagna','mrityuMoon','mrityuSelf'].includes(h.target))cat.health+=3;
-  if(h.target==='moon')cat.water+=3;
-  if(h.target==='sun')cat.fire+=3;
-  if(['mercury','house2','house7','house12','lord6'].includes(h.target))cat.dispute+=3;
-  if(h.planet==='Mars'&&[0,4,8].includes(h.sign))cat.fire+=1;
-  if([3,7,11].includes(h.sign)&&h.target==='moon')cat.water+=1;
+  if(['lord4','venus','d16fourth','house4'].includes(h.target))vote('vehicle',h,3);
+  if(['lagna','house1','house6','house8','lord8','khara','nav64','mrityuLagna','mrityuMoon','mrityuSelf'].includes(h.target))vote('health',h,3);
+  if(h.target==='moon')vote('water',h,3);
+  if(h.target==='sun')vote('fire',h,3);
+  if(['mercury','house2','house7','house12','lord6'].includes(h.target))vote('dispute',h,3);
  });
  if(padConn&&padConn.houses.includes(4))cat.vehicle+=1;
  if(padConn&&padConn.houses.some(h=>[6,8].includes(h)))cat.health+=1;
@@ -197,6 +204,9 @@ function gdcDayScore(ctx,off){
  if(ashtaHit)factors.push({k:'ashta',planet:ashtaHit.planet,sign:ashtaHit.sign,
   bhinna:ashtaHit.bhinna,sarva:ashtaHit.sarva});
  if(layer5)ghatFactors.forEach(f=>factors.push(f));
+ const seenF={};for(let i=factors.length-1;i>=0;i--){const f=factors[i];
+  const k=f.k+'|'+(f.planet||'')+'|'+(f.target||'')+'|'+(f.aspect||'');
+  if(seenF[k])factors.splice(i,1);else seenF[k]=1}
  if(vehicleKaraka)factors.push({k:'vehicleKaraka',planet:vehicleKaraka,
   sign:vehicleKarakaSign,house:vehicleKarakaHouse});
  const bestOrb=hits.length?Math.min(...hits.map(h=>h.orb)):3;
@@ -304,8 +314,13 @@ function gdcGroups(ctx,days){
  });
  const mapped=groups.map(g=>{
   const peak=g.days.reduce((a,b)=>b.score>a.score?b:a);
-  const cat=Object.keys(peak.cat).sort((a,b)=>peak.cat[b]-peak.cat[a]||
-   ['vehicle','health','water','fire','dispute'].indexOf(a)-['vehicle','health','water','fire','dispute'].indexOf(b))[0];
+  const catTargets={vehicle:['lord4','venus','d16fourth','house4'],
+   health:['lagna','house1','house6','house8','lord8','khara','nav64','mrityuLagna','mrityuMoon','mrityuSelf'],
+   water:['moon'],fire:['sun'],dispute:['mercury','house2','house7','house12','lord6']};
+  const catOrb=c=>{const hs=(peak.hits||[]).filter(h=>catTargets[c].includes(h.target));
+   return hs.length?Math.min(...hs.map(h=>h.orb)):99};
+  const cat=Object.keys(peak.cat).filter(c=>peak.cat[c]>0)
+   .sort((a,b)=>peak.cat[b]-peak.cat[a]||catOrb(a)-catOrb(b))[0]||'health';
   return{start:g.days[0].date,end:g.days[g.days.length-1].date,peak,score:peak.score,
    cat,window:gdcWindow(ctx,peak),past:g.endOff<0,
    high:peak.layerCount>=5,layerCount:peak.layerCount};
@@ -439,7 +454,7 @@ function gdcCard(g){
   +'<p><b>'+gdc('dirPlace')+':</b> '+(gdcDir(g.cat,g.peak)?gdtEsc(gdcDir(g.cat,g.peak))+' · ':'')+gdc('place_'+g.cat)+'</p>'
   +'<p><b>'+gdc('basis')+':</b> '+gdtEsc(g.peak.factors.map(gdcFactorText).join('; '))
   +(overlaps?'; '+gdtEsc(overlaps):'')+'</p>'
-  +'<p><b>'+gdc('dynHead')+':</b> '+gdtEsc([dynHits,dynDasha,dynAshta].filter(Boolean).join(' · '))+'</p>'
+  +'<p><b>'+gdc('dynHead')+':</b> '+gdtEsc([dynHits,dynDasha,dynAshta,digits(g.layerCount||g.peak.layerCount||4)+'/5'].filter(Boolean).join(' · '))+'</p>'
   +(g.past?'<p><b>'+gdc('verifyHead')+':</b> '+gdc('verify_'+g.cat)+'</p>'
    :'<p><b>'+gdc('safety')+':</b> '+gdc('safe_'+g.cat)+'</p>')
   +'</div></details>';
