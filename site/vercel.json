@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/qr.png",
+      "destination": "https://astropulseblr.vercel.app/qr.png"
+    },
+    {
+      "source": "/logo.jpg",
+      "destination": "https://astropulseblr.vercel.app/logo.jpg"
+    },
+    {
       "source": "/AstroPulse-v7.1.apk",
       "destination": "/api/download-apk"
     },
