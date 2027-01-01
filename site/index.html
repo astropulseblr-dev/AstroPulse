@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>AstroPulse — Daily Horoscope & Kundali Match</title><meta name="description" content="AstroPulse Indian daily horoscope, Rashi, Nakshatra, Panchanga and Kundali Match.">
+<link rel="preconnect" href="https://astropulseblr.vercel.app" crossorigin><link rel="dns-prefetch" href="https://astropulseblr.vercel.app"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><meta name="theme-color" content="#fbf6ec"><meta name="ap-ui-version" content="3.1.0-guardian"><script>try{window.AP_API_BASE=(location.hostname.endsWith(".pages.dev")?"https://astropulseblr.vercel.app":"");window.apApi=function(p){return window.AP_API_BASE+p};document.documentElement.dataset.theme=localStorage.getItem("ap_theme")||"imperial"}catch(e){document.documentElement.dataset.theme="imperial"}
+try{var _s=JSON.parse(localStorage.getItem("ap_session")||"null");if(!(_s&&_s.email&&localStorage.getItem("ap_token")))document.documentElement.classList.add("apAuthLocked")}catch(e){document.documentElement.classList.add("apAuthLocked")}
+try{if(localStorage.getItem("ap_ui_version")!=="3.1.0"){localStorage.setItem("ap_ui_version","3.1.0");if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).catch(()=>{})}}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=6.6.0"></head><body>
+<header><div class="brand" onclick="resetAppToHomeDefault&&resetAppToHomeDefault()" title="AstroPulse Home"><img src="logo.jpg" alt="AstroPulse"><div><b>AstroPulse</b><small id="subtitle">Daily Horoscope & Kundali Match</small></div></div><div id="desktopNav" class="desktopNav"></div><div class="sp"></div><select id="lang" aria-label="Language" onchange="setLang(this.value)"><optgroup label="India (State-wise)"><option value="en">English (India)</option><option value="kn">ಕನ್ನಡ (Karnataka)</option><option value="hi">हिन्दी (North India)</option><option value="te">తెలుగు (AP/Telangana)</option><option value="ta">தமிழ் (Tamil Nadu)</option><option value="ml">മലയാളം (Kerala)</option><option value="mr">मराठी (Maharashtra)</option><option value="gu">ગુજરાતી (Gujarat)</option><option value="bn">বাংলা (West Bengal)</option><option value="or">ଓଡ଼ିଆ (Odisha)</option><option value="pa">ਪੰਜਾਬੀ (Punjab)</option><option value="as">অসমীয়া (Assam)</option></optgroup><optgroup label="World (Country-wise)"><option value="es">Español (Spain/LATAM)</option><option value="fr">Français (France)</option><option value="de">Deutsch (Germany)</option><option value="pt">Português (Brazil/Portugal)</option><option value="ar">العربية (UAE/Middle East)</option><option value="ja">日本語 (Japan)</option><option value="zh">中文 (China/Singapore)</option><option value="id">Bahasa Indonesia / Melayu</option></optgroup></select><span id="upgradeSlot"></span><span id="themeSlot"></span><button class="profileIcon hubMenuBtn" aria-label="All Tools Menu" onclick="toggleDrawer()">☰</button><button id="profileAvatar" class="profileIcon avatarBtn" aria-label="Profile" title="Profile" onclick="openProfileModal()">◉</button><button id="desktopAuth" class="hidden" onclick="desktopAuthAction()">Sign In</button></header>
+<div id="hubDrawer" class="hubDrawer"></div><div id="pricingModal"></div><div id="paidGuardModal"></div><div id="profileModal"></div><div id="familyModal"></div><div id="helpModal"></div><div id="authPromptModal"></div><div id="editProfileModal"></div><main id="app"></main><footer id="appFooter" class="appFooter"></footer><script src="/resilience.js?v=6.0.0"></script><script src="/guardian.js?v=6.2.0"></script>
+<nav id="nav"></nav>
+<script>
+const RASHI=["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrischika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"];
+const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+</script><script src="/astronomy.min.js?v=4.0.1"></script><script src="/cities.js?v=6.1.0"></script><script src="labels.js?v=5.4.0"></script><script src="/truth.js?v=6.2.0"></script><script src="/auth-gate.js?v=5.7.0"></script><script src="lang1.js?v=4.0.1"></script><script src="lang2.js?v=4.0.1"></script><script src="lang3.js?v=4.0.1"></script><script src="/life.js?v=4.0.1"></script><script src="/life-b.js?v=4.0.1"></script><script src="/life-c.js?v=4.0.1"></script><script src="/life-d.js?v=4.0.0"></script><script src="/features.js?v=4.0.1"></script><script src="/features-b.js?v=4.0.1"></script><script src="/features-c.js?v=6.1.0"></script><script src="/features-d.js?v=7.0.1"></script><script src="/profile-edit.js?v=6.1.0"></script><script src="/hub.js?v=4.0.1"></script><script src="/hub-b.js?v=4.0.1"></script><script src="/hub-c.js?v=4.0.1"></script><script src="/hub-d.js?v=4.0.1"></script><script src="/hub-e.js?v=4.0.1"></script><script src="/hub-f.js?v=5.7.0"></script><script src="/hub-g.js?v=6.1.0"></script><script src="global.js?v=6.1.0"></script><script src="/ultimate.js?v=4.0.1"></script><script src="/ultimate-b.js?v=4.0.1"></script><script src="/heritage.js?v=7.0.1"></script><script src="/heritage-lang-india.js?v=4.0.1"></script><script src="/heritage-lang-world.js?v=4.0.1"></script><script src="/help-lang.js?v=7.0.1"></script><script src="/horoscope.js?v=4.0.1"></script><script src="/horoscope-b.js?v=4.0.1"></script><script src="/horoscope2.js?v=4.0.1"></script><script src="/simple-pers.js?v=4.4.0"></script><script src="/simple-summary.js?v=4.4.0"></script><script src="/horoscope2-b.js?v=4.4.0"></script><script src="/lang-audit.js?v=4.0.1"></script><script src="/lang-audit-b.js?v=4.0.2"></script>
+<script src="/flagship-lang.js?v=4.0.1"></script>
+<script src="/flagship.js?v=6.1.0"></script><script>document.getElementById("themeSlot").innerHTML=themeSelectHTML();applyTheme();</script><script>
+let page='home',period='daily',authMode='signin';
+function store(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let session=store('ap_session',null);if(session&&session.family===undefined)session.family=false;
+function isUserLoggedIn(){return !!(session&&session.email&&localStorage.getItem('ap_token'))}
+function apAuthGateSync(){const locked=!isUserLoggedIn();document.body.classList.toggle('apAuthLocked',locked);document.documentElement.classList.toggle('apAuthLocked',locked);if(locked){['hubDrawer','pricingModal','paidGuardModal','profileModal','familyModal','helpModal','authPromptModal','editProfileModal'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=''});const d=document.getElementById('hubDrawer');if(d)d.className='hubDrawer';const u=document.getElementById('apUpdateSection');if(u&&!/[?&]update=1(&|#|$)/.test(location.search))u.remove();const p=document.getElementById('apUpdatePrompt');if(p)p.remove();document.body.classList.remove('modalOpen')}return locked}
+function acctKey(){return 'ap_acct_'+(session?session.email:'guest')}
+function isFamily(){return !!(session&&session.family)}
+function acct(){let a=store(acctKey(),null);if(!a){a={profile:null,credits:isFamily()?9999:15,pro:isFamily(),life:isFamily(),level2:{},payments:[],blocked:false};save(acctKey(),a)}return a}
+function setAcct(a){save(acctKey(),a)}
+function norm360(x){return ((x%360)+360)%360}
+function lahiriAyanamsha(date){const JD=date.getTime()/86400000+2440587.5;
+const years=(JD-2451545.0)/365.2425;
+return 23.8570833+(50.290966/3600)*years+(0.000111/3600)*years*years}
+function ayan(date){return lahiriAyanamsha(date)}
+function trueAyan(date){return lahiriAyanamsha(date)}
+const _tropCache=new Map();
+function tropLon(name,date){const key=name+'|'+date.getTime();
+if(_tropCache.has(key))return _tropCache.get(key);
+let lon;
+if(name=='Rahu'){const JD=date.getTime()/86400000+2440587.5,T=(JD-2451545)/36525;
+lon=norm360(125.04452-1934.136261*T+0.0020708*T*T+T*T*T/450000)}
+else if(name=='Ketu')lon=norm360(tropLon('Rahu',date)+180);
+else lon=norm360(Astronomy.Ecliptic(Astronomy.GeoVector(name,date,true)).elon);
+if(_tropCache.size>4000)_tropCache.clear();
+_tropCache.set(key,lon);return lon}
+function moonLon(date){return tropLon('Moon',date)}
+function sunLon(date){return tropLon('Sun',date)}
+function rahuTropLon(date){return tropLon('Rahu',date)}
+function planetTropLon(name,date){return tropLon(name,date)}
+function sidLon(name,date){return norm360(tropLon(name,date)-((typeof ayanValue=='function')?ayanValue(date):lahiriAyanamsha(date)))}
+function isRetrograde(name,date){if(name=='Rahu'||name=='Ketu')return true;
+if(name=='Sun'||name=='Moon')return false;
+const d=((tropLon(name,new Date(date.getTime()+3600000))-tropLon(name,date)+540)%360)-180;
+return d<0}
+function navamshaSign(sid){const sign=Math.floor(norm360(sid)/30);
+const part=Math.floor((norm360(sid)%30)/(30/9));
+const start=[0,9,6,3][sign%4]; // Fire Mesha, Earth Makara, Air Tula, Water Karka
+return (start+part)%12}
+function cityCoords(cityStr){const place=(typeof resolvePlace=='function')?resolvePlace({city:cityStr}):{city:'Bangalore',state:'Karnataka',country:'India',lat:12.9716,lon:77.5946,tz:'Asia/Kolkata'};
+return{name:place.city,state:place.state,country:place.country,lat:place.lat,lon:place.lon,tz:place.tz}}
+function cityDatalist(){if(typeof apPlaces=='undefined')return '';
+return `<datalist id="cityList">${apPlaces().map(c=>`<option value="${esc(c.city)}, ${esc(c.state)}, ${esc(c.country)}"></option>`).join('')}</datalist>`}
+function lagnaLon(utcDate,lat,lon){const R=Math.PI/180;
+const JD=utcDate.getTime()/86400000+2440587.5,T=(JD-2451545)/36525;
+const LST=norm360(Astronomy.SiderealTime(utcDate)*15+lon)*R;
+const om=(125.04452-1934.136261*T)*R,Ls=(280.4665+36000.7698*T)*R,Lm=(218.3165+481267.8813*T)*R;
+const dEps=(9.20*Math.cos(om)+0.57*Math.cos(2*Ls)+0.10*Math.cos(2*Lm)-0.09*Math.cos(2*om))/3600;
+const eps=(23.439291-0.0130042*T+dEps)*R,latRad=lat*R;
+const ascTrop=norm360(Math.atan2(Math.cos(LST),-(Math.sin(LST)*Math.cos(eps)+Math.tan(latRad)*Math.sin(eps)))*180/Math.PI);
+return norm360(ascTrop-((typeof ayanValue=='function')?ayanValue(utcDate):lahiriAyanamsha(utcDate)))}
+function birthUtc(p){let dob=String((p&&p.dob)||'2000-01-01').trim(),y,m,d;let dm=dob.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(dm){y=+dm[1];m=+dm[2];d=+dm[3]}else{dm=dob.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);if(dm){d=+dm[1];m=+dm[2];y=+dm[3]}else{y=2000;m=1;d=1}}let hh=12,mm=0;const tm=String((p&&p.unknownTime?'12:00':p&&p.time)||'12:00').trim().match(/^(\d{1,2})[:.](\d{2})(?::\d{2})?\s*([AaPp][Mm])?/);if(tm){hh=+tm[1];mm=+tm[2];const ap=(tm[3]||'').toLowerCase();if(ap==='pm'&&hh<12)hh+=12;if(ap==='am'&&hh===12)hh=0;hh%=24}
+const place=(typeof resolvePlace=='function')?resolvePlace(p):{tz:'Asia/Kolkata'};
+return (typeof zonedTimeToUtc=='function')?zonedTimeToUtc(y,m,d,hh,mm,place.tz):new Date(Date.UTC(y,m-1,d,hh,mm)-330*60000)}
+function chart(p){const utc=birthUtc(p);const sid=sidLon('Moon',utc);
+const coords=(typeof resolvePlace=='function')?resolvePlace(p):cityCoords(p.city),unknown=!!p.unknownTime;
+const lag=unknown?sid:lagnaLon(utc,coords.lat,coords.lon);
+return{sid,ayan:((typeof ayanValue=='function')?ayanValue(utc):lahiriAyanamsha(utc)),rashi:Math.floor(sid/30),nak:Math.floor(sid/(40/3)),pada:Math.floor((sid%(40/3))/(10/3))+1,
+coords,unknownTime:unknown,chandraLagna:unknown,lagnaLon:lag,lagnaRashi:Math.floor(lag/30),lagnaNak:Math.floor(lag/(40/3)),lagnaPada:Math.floor((lag%(40/3))/(10/3))+1,
+lagnaNav:navamshaSign(lag),moonNav:navamshaSign(sid)}}
+function unknownTimeLabel(){return apg('unknownTime')}
+function unknownTimeCheck(id,checked,disabled){return `<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="${id}" type="checkbox" style="width:auto" ${checked?'checked':''} ${disabled?'disabled':''}> <span>${unknownTimeLabel()}</span></label>`}
+const DASHA_LORDS=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const DASHA_YEARS=[7,20,6,10,7,18,16,19,17];
+function vimshottari(p,c){const birth=birthUtc(p),yearMs=365.2425*86400000;
+const startIdx=c.nak%9,elapsedFrac=(c.sid%(40/3))/(40/3),remainingFrac=1-elapsedFrac;
+const periods=[];let cursor=birth.getTime();
+for(let i=0;i<9;i++){const idx=(startIdx+i)%9,fullYears=DASHA_YEARS[idx];
+const years=i==0?fullYears*remainingFrac:fullYears,end=cursor+years*yearMs;
+periods.push({lord:DASHA_LORDS[idx],idx,years,fullYears,start:new Date(cursor),end:new Date(end),
+theoreticalStart:new Date(cursor-(i==0?fullYears*elapsedFrac*yearMs:0))});cursor=end}
+const ext=periods.slice();let extCursor=cursor,extI=9;
+while(extCursor<birth.getTime()+120*yearMs&&extI<12){const idx=(startIdx+extI)%9,years=DASHA_YEARS[idx],end=extCursor+years*yearMs;
+ext.push({lord:DASHA_LORDS[idx],idx,years,fullYears:years,start:new Date(extCursor),end:new Date(end),theoreticalStart:new Date(extCursor)});extCursor=end;extI++}
+const now=Date.now();
+const current=ext.find(x=>now>=x.start.getTime()&&now<x.end.getTime())||(now<birth.getTime()?periods[0]:ext[ext.length-1]);
+const antarPeriods=[];let aCursor=current.theoreticalStart.getTime();
+for(let i=0;i<9;i++){const idx=(current.idx+i)%9,years=(current.fullYears*DASHA_YEARS[idx])/120,end=aCursor+years*yearMs;
+antarPeriods.push({lord:DASHA_LORDS[idx],idx,years,start:new Date(aCursor),end:new Date(end)});aCursor=end}
+const currentAntar=antarPeriods.find(x=>now>=x.start.getTime()&&now<x.end.getTime())||antarPeriods[antarPeriods.length-1];
+return{birth,startLord:DASHA_LORDS[startIdx],remainingYears:DASHA_YEARS[startIdx]*remainingFrac,periods,current,antarPeriods,currentAntar}}
+function dashaAntarList(maha){const yearMs=365.2425*86400000,out=[];let cur=maha.theoreticalStart.getTime();
+for(let i=0;i<9;i++){const idx=(maha.idx+i)%9,years=maha.fullYears*DASHA_YEARS[idx]/120,end=cur+years*yearMs;
+out.push({lord:DASHA_LORDS[idx],idx,years,start:new Date(cur),end:new Date(end),maha});cur=end}return out}
+function dashaParyantaraList(antar){const yearMs=365.2425*86400000,out=[];let cur=antar.start.getTime();
+for(let i=0;i<9;i++){const idx=(antar.idx+i)%9;
+const days=(antar.maha.fullYears*DASHA_YEARS[antar.idx]*DASHA_YEARS[idx]/14400)*365.2425;
+const end=cur+days*86400000;
+out.push({lord:DASHA_LORDS[idx],idx,days,years:days/365.2425,start:new Date(cur),end:new Date(end),antar,maha:antar.maha});cur=end}return out}
+function allDashaPeriods(p,c){const v=vimshottari(p,c),antars=[],paryas=[];
+for(const maha of v.periods)for(const antar of dashaAntarList(maha)){antars.push(antar);
+for(const parya of dashaParyantaraList(antar))paryas.push(parya)}
+return{v,antars,paryas}}
+function nextParyantara41(p,c,from){const{paryas}=allDashaPeriods(p,c);const t=(from||new Date()).getTime();
+const i=paryas.findIndex(x=>t<x.end.getTime());
+return paryas.slice(Math.max(0,i),Math.max(0,i)+41)}
+function ageAt(birth,date){let ms=Math.max(0,date.getTime()-birth.getTime());
+const y=Math.floor(ms/(365.2425*86400000));ms-=y*365.2425*86400000;
+const m=Math.floor(ms/(30.436875*86400000));ms-=m*30.436875*86400000;
+const d=Math.floor(ms/86400000);return{y,m,d,text:num(y)+' '+apg('years')+' '+num(m)+' '+apg('months')+' '+num(d)+' '+apg('days')}}
+function durationText(start,end){let days=Math.round((end.getTime()-start.getTime())/86400000);
+const y=Math.floor(days/365.2425);days-=Math.round(y*365.2425);
+const m=Math.floor(days/30.436875);const d=Math.round(days-m*30.436875);
+const parts=[];if(y)parts.push(num(y)+' '+apg(y==1?'year':'years'));
+if(m)parts.push(num(m)+' '+apg(m==1?'month':'months'));
+if(d||!parts.length)parts.push(num(d)+' '+apg(d==1?'day':'days'));
+return parts.join(', ')}
+function profile(){if(!isUserLoggedIn())return null;if(typeof getResolvedBirthProfile=='function')return getResolvedBirthProfile();if(typeof getActiveBirthProfile=='function')return getActiveBirthProfile();const sp=(typeof activeProfile=='function')?activeProfile():null;return sp||acct().profile||null}
+function istParts(date){const d=new Date(date.getTime()+330*60000);return{y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate(),day:d.getUTCDay(),hh:d.getUTCHours(),mm:d.getUTCMinutes()}}
+function istNoon(y,m,d){return new Date(Date.UTC(y,m,d,6,30))} // 12:00 IST
+function istDateKey(date){const p=istParts(date);return p.y+'-'+String(p.m+1).padStart(2,'0')+'-'+String(p.d).padStart(2,'0')}
+function fmtISTDate(date){const p=istParts(date);return new Date(Date.UTC(p.y,p.m,p.d)).toLocaleDateString(LOCALE[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+function fmtWeekday(date){const p=istParts(date);return new Date(Date.UTC(p.y,p.m,p.d)).toLocaleDateString(LOCALE[lang],{weekday:'long',timeZone:'UTC'})}
+function fmtMonth(y,m){return new Date(Date.UTC(y,m,15)).toLocaleDateString(LOCALE[lang],{month:'long',timeZone:'UTC'})}
+function fmtMonthYear(y,m){return new Date(Date.UTC(y,m,15)).toLocaleDateString(LOCALE[lang],{month:'long',year:'numeric',timeZone:'UTC'})}
+function transits(date,janma){const out={};for(const n of['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
+const lon=sidLon(n,date),rashi=Math.floor(lon/30);
+out[n]={name:n,lon,rashi,house:((rashi-janma+12)%12)+1,nak:Math.floor(lon/(40/3)),pada:Math.floor((lon%(40/3))/(10/3))+1,retro:isRetrograde(n,date),nav:navamshaSign(lon)}}return out}
+const GOOD={Moon:[1,3,6,7,10,11],Sun:[3,6,10,11],Mars:[3,6,11],Mercury:[2,4,6,8,10,11],Jupiter:[2,5,7,9,11],Venus:[1,2,3,4,5,8,9,11,12],Saturn:[3,6,11],Rahu:[3,6,10,11],Ketu:[3,6,11]};
+function transitScore(tr){let s=62;const w={Moon:10,Jupiter:8,Venus:5,Saturn:6,Rahu:4,Sun:3,Mars:3,Mercury:3,Ketu:2};
+for(const n in w)s+=GOOD[n].includes(tr[n].house)?w[n]:-Math.round(w[n]*0.7);
+if([1,2,12].includes(tr.Saturn.house))s-=6; // Sade Sati houses from Janma Rashi
+if([4,8].includes(tr.Saturn.house))s-=4;
+return Math.max(45,Math.min(95,s))}
+function pl(tr,n){const x=tr[n];return fmt('planetIn',{planet:planetName(n),sign:rashiName(x.rashi),house:housePhrase(x.house)})}
+function tone(tr,n,good,caution){return GOOD[n].includes(tr[n].house)?good:caution}
+const KALAM_IDX={rahu:[7,1,6,4,5,3,2],yamaganda:[4,3,2,1,0,6,5],gulika:[6,5,4,3,2,1,0]};
+function fmtMin(m){m=Math.round(m);let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?t('pm'):t('am');let h12=h%12||12;return num(h12)+':'+digits(String(mm).padStart(2,'0'))+' '+ap}
+function fmtRange(r){return fmtMin(r[0])+'–'+fmtMin(r[1])}
+function sunTimesIST(date,lat,lon){const p=istParts(date);
+const observer=new Astronomy.Observer(lat,lon,0);
+const istMidnightUtc=new Date(Date.UTC(p.y,p.m,p.d)-330*60000);
+const rise=Astronomy.SearchRiseSet('Sun',observer,1,istMidnightUtc,1);
+const set=Astronomy.SearchRiseSet('Sun',observer,-1,rise?rise.date:istMidnightUtc,1);
+const toMin=d=>d?(d.getTime()-istMidnightUtc.getTime())/60000:360;
+return{sunriseMin:toMin(rise&&rise.date),sunsetMin:set?toMin(set.date):1080,
+sunriseDate:rise?rise.date:null,sunsetDate:set?set.date:null}}
+function kalamSegments(day,sunriseMin,sunsetMin){const seg=(sunsetMin-sunriseMin)/8;
+const at=i=>[sunriseMin+i*seg,sunriseMin+(i+1)*seg];
+return{rahu:at(KALAM_IDX.rahu[day]),yamaganda:at(KALAM_IDX.yamaganda[day]),gulika:at(KALAM_IDX.gulika[day]),seg,at}}
+function favourableWindow(day,sunriseMin,sunsetMin){const k=kalamSegments(day,sunriseMin,sunsetMin);
+const blocked=[k.rahu,k.yamaganda,k.gulika],free=[];
+for(let i=0;i<8;i++){const r=k.at(i);if(!blocked.some(b=>r[0]<b[1]-0.01&&r[1]>b[0]+0.01))free.push(r)}
+return free.find(r=>r[0]>=540&&r[0]<=810)||free[0]}
+function panchanga(date,coords){date=date||new Date();
+if(!coords){const pr=typeof profile=='function'?profile():null;coords=cityCoords(pr?pr.city:'Bangalore')}
+const sid=sidLon('Moon',date);
+const elong=norm360(moonLon(date)-sunLon(date));const tithiNum=Math.floor(elong/12)+1;
+const day=istParts(date).day;
+const yogaIdx=Math.floor(norm360(sid+sidLon('Sun',date))/(40/3))%27;const karIdx=Math.floor(elong/6)%60;
+const _kar=KARANA_L[lang]||KARANA_L.en;const karName=karIdx==0?_kar[10]:karIdx>=57?_kar[karIdx-50]:_kar[(karIdx-1)%7];
+const st=sunTimesIST(date,coords.lat,coords.lon),k=kalamSegments(day,st.sunriseMin,st.sunsetMin);
+return{tithiNum,yogaIdx,karIdx,tithi:(TITHI_L[lang]||TITHI_L.en)[(tithiNum-1)%15]+' ('+(tithiNum<=15?t('shukla'):t('krishna'))+')',
+nak:nakName(Math.floor(sid/(40/3))),nakIdx:Math.floor(sid/(40/3)),pada:Math.floor((sid%(40/3))/(10/3))+1,moonRashi:Math.floor(sid/30),yoga:(YOGA_L[lang]||YOGA_L.en)[yogaIdx],karana:karName,
+coords,sunriseMin:st.sunriseMin,sunsetMin:st.sunsetMin,sunrise:fmtMin(st.sunriseMin),sunset:fmtMin(st.sunsetMin),
+rahu:fmtRange(k.rahu),yamaganda:fmtRange(k.yamaganda),gulika:fmtRange(k.gulika),
+favourable:fmtRange(favourableWindow(day,st.sunriseMin,st.sunsetMin)),abhijit:(()=>{const seg=(st.sunsetMin-st.sunriseMin)/15;return fmtRange([st.sunriseMin+7*seg,st.sunriseMin+8*seg])})(),abhijitAvoid:day==3,day}}
+function dailySections(c,tr,pa){const janma=rashiName(c.rashi);
+const overall=fmt('overall1',{sign:rashiName(tr.Moon.rashi),nak:nakName(tr.Moon.nak),house:housePhrase(tr.Moon.house),janma,theme:houseTheme(tr.Moon.house)})
++' '+pl(tr,'Jupiter')+' '+tone(tr,'Jupiter',t('jupiterGood'),t('jupiterCaution'))
++' '+fmt('tithiLine',{tithi:pa.tithi});
+const career=pl(tr,'Saturn')+' '+t('andWord')+' '+pl(tr,'Sun')+'. '+tone(tr,'Saturn',t('saturnGood'),t('saturnCaution'))
++' '+fmt('favTimeToday',{time:pa.favourable});
+const money=pl(tr,'Jupiter')+'; '+pl(tr,'Venus')+'. '+tone(tr,'Jupiter',t('jupiterMoneyGood'),t('jupiterMoneyCaution'))
++' '+tone(tr,'Venus',t('venusGood'),t('venusCaution'));
+const love=pl(tr,'Venus')+'; '+fmt('love1',{house:housePhrase(tr.Moon.house),theme:houseTheme(tr.Moon.house)})+' '
++([1,2,3,4,5,7,8,9,11,12].includes(tr.Venus.house)?t('loveGood'):t('loveCaution'));
+const health=pl(tr,'Mars')+'; '+pl(tr,'Saturn')+'. '+([6,8,12].includes(tr.Moon.house)?fmt('healthMoonCaution',{house:housePhrase(tr.Moon.house)}):t('healthMoonGood'))
++' '+t('notMedical');
+let remedy;
+if([1,2,12,4,8].includes(tr.Saturn.house))remedy=fmt('remedySaturn',{house:housePhrase(tr.Saturn.house),janma});
+else if(!GOOD.Rahu.includes(tr.Rahu.house))remedy=fmt('remedyRahu',{house:housePhrase(tr.Rahu.house),janma});
+else if(!GOOD.Moon.includes(tr.Moon.house))remedy=fmt('remedyMoon',{house:housePhrase(tr.Moon.house)});
+else remedy=fmt('remedyGood',{jhouse:housePhrase(tr.Jupiter.house),mhouse:housePhrase(tr.Moon.house),time:pa.favourable});
+const timing=fmt('timingLine',{fav:pa.favourable,rahu:pa.rahu,yama:pa.yamaganda,gulika:pa.gulika});
+return{overall,career,money,love,health,remedy,timing}}
+function weeklySections(c,date){const p=istParts(date);const days=[];
+for(let i=0;i<7;i++){const d=istNoon(p.y,p.m,p.d+i),tr=transits(d,c.rashi);
+days.push({date:d,label:fmtISTDate(d),weekday:fmtWeekday(d),moon:tr.Moon,score:transitScore(tr)})}
+const best=days.reduce((a,b)=>b.score>a.score?b:a),caution=days.reduce((a,b)=>b.score<a.score?b:a);
+const prog=days.map(x=>x.weekday+': '+fmt('moonInHouse',{sign:rashiName(x.moon.rashi),house:housePhrase(x.moon.house)})).join('; ');
+const freeOverall=fmt('weekFree',{janma:rashiName(c.rashi),prog});
+const overall=freeOverall+' '+fmt('weekBest',{label:best.label,sign:rashiName(best.moon.rashi),house:housePhrase(best.moon.house),clabel:caution.label,csign:rashiName(caution.moon.rashi),chouse:housePhrase(caution.moon.house)});
+const tr=transits(date,c.rashi),pa=panchanga(date),ds=dailySections(c,tr,pa);
+return{overall,freeOverall,meta:{days,best,caution},career:fmt('weekCareer',{label:best.label,saturn:pl(tr,'Saturn')})+' '+ds.career,
+money:fmt('weekMoney',{label:caution.label,jupiter:pl(tr,'Jupiter')})+' '+ds.money,
+love:ds.love,health:fmt('weekHealth',{label:caution.label})+' '+ds.health,remedy:ds.remedy,timing:ds.timing}}
+function monthlySections(c,date){const p=istParts(date);const start=istNoon(p.y,p.m,1),end=istNoon(p.y,p.m+1,0);
+const trS=transits(start,c.rashi),trE=transits(end,c.rashi),tr=transits(date,c.rashi),pa=panchanga(date),ds=dailySections(c,tr,pa);
+let sunIngress=null;for(let d=2;d<=31;d++){const dd=istNoon(p.y,p.m,d);if(istParts(dd).m!=p.m)break;const r=transits(dd,c.rashi).Sun.rashi;if(r!=trS.Sun.rashi){sunIngress={date:dd,label:fmtISTDate(dd),from:trS.Sun.rashi,to:r};break}}
+const mdays=[];for(let d=1;d<=31;d++){const dd=istNoon(p.y,p.m,d);if(istParts(dd).m!=p.m)break;const t2=transits(dd,c.rashi);mdays.push({date:dd,label:fmtISTDate(dd),moon:t2.Moon,score:transitScore(t2)})}
+const mbest=mdays.reduce((a,b)=>b.score>a.score?b:a),mcaution=mdays.reduce((a,b)=>b.score<a.score?b:a);
+const freeOverall=fmt('monthFree',{janma:rashiName(c.rashi),from:rashiName(trS.Sun.rashi),fhouse:housePhrase(trS.Sun.house),to:rashiName(trE.Sun.rashi),thouse:housePhrase(trE.Sun.house),jupiter:pl(tr,'Jupiter'),saturn:pl(tr,'Saturn'),rahu:pl(tr,'Rahu'),ftheme:houseTheme(trS.Sun.house),ttheme:houseTheme(trE.Sun.house)});
+const overall=freeOverall+' '+t('keyDates')+' '+(sunIngress?fmt('sunEnters',{sign:rashiName(sunIngress.to),label:sunIngress.label})+' ':'')+fmt('monthBest',{label:mbest.label,sign:rashiName(mbest.moon.rashi),house:housePhrase(mbest.moon.house),clabel:mcaution.label,csign:rashiName(mcaution.moon.rashi),chouse:housePhrase(mcaution.moon.house)});
+return{overall,freeOverall,meta:{sunIngress,best:mbest,caution:mcaution},career:ds.career,money:ds.money,love:ds.love,health:ds.health,remedy:ds.remedy,timing:ds.timing}}
+function yearlySections(c,date){const y=istParts(date).y;const tr=transits(date,c.rashi),pa=panchanga(date),ds=dailySections(c,tr,pa);
+const ingress=[];for(const n of['Jupiter','Saturn','Rahu']){let prev=transits(istNoon(y,0,1),c.rashi)[n].rashi;
+for(let m=1;m<12;m++){const r=transits(istNoon(y,m,15),c.rashi)[n].rashi;
+if(r!=prev){ingress.push(fmt('entersAround',{planet:planetName(n),sign:rashiName(r),when:fmtMonthYear(y,m),house:housePhrase(((r-c.rashi+12)%12)+1)}));prev=r}}}
+const months=[];for(let m=0;m<12;m++){const t2=transits(istNoon(y,m,15),c.rashi);months.push({name:fmtMonth(y,m),sun:t2.Sun,jupiter:t2.Jupiter,saturn:t2.Saturn,rahu:t2.Rahu})}
+const freeOverall=fmt('yearFree',{year:num(y),janma:rashiName(c.rashi),jupiter:pl(tr,'Jupiter'),saturn:pl(tr,'Saturn'),rahu:pl(tr,'Rahu'),ketu:pl(tr,'Ketu'),stheme:houseTheme(tr.Saturn.house),jtheme:houseTheme(tr.Jupiter.house)});
+const overall=freeOverall+' '+(ingress.length?fmt('signChanges',{list:ingress.join('; ')}):t('noSignChange'))
++' '+t('monthOutlook')+' '+months.map(x=>fmt('monthLine',{name:x.name,sign:rashiName(x.sun.rashi),house:housePhrase(x.sun.house),jhouse:housePhrase(x.jupiter.house),shouse:housePhrase(x.saturn.house),rhouse:housePhrase(x.rahu.house)})).join('; ')+'.';
+return{overall,freeOverall,meta:{months,ingress},career:ds.career,money:ds.money,love:ds.love,health:ds.health,remedy:ds.remedy,timing:ds.timing}}
+function horo(periodArg,dateArg){const per=periodArg||period,date=dateArg||new Date();
+const p=profile(),c=chart(p),tr=transits(date,c.rashi),pa=panchanga(date);
+const report=buildHoroscopeReport(per,date,p,c,tr,pa),sections=report.sections;
+const tp=istParts(date),tomorrow=transits(istNoon(tp.y,tp.m,tp.d+1),c.rashi);
+return{c,line:sections.overall,sections,report,transits:tr,tomorrow,panchanga:pa,lucky:report.lucky,color:report.color,mood:Math.round(report.rating*10),key:report.info.key,keys:report.info.keys,label:report.info.label,period:per}}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ui(k,vars){const p=(window.AP_LANG_PACKS||{})[lang];let v=(p&&p.UI&&p.UI[k])||(UI_L[lang]||UI_L.en)[k]||UI_L.en[k]||k;if(vars)for(const x in vars)v=v.replace('{'+x+'}',vars[x]);return digits(v)}
+function scrollToId(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function goPanchanga(){if(!isUserLoggedIn()){navTo('home');return}const open=()=>{const r=document.getElementById('panchangaRow');if(r){r.open=true;r.scrollIntoView({behavior:'smooth',block:'start'})}};if(page!='home'){navTo('home');setTimeout(open,80)}else open()}
+function openDailySimpleSummary(){const expand=()=>{const r=document.getElementById('simpleSummaryDaily');const f=document.getElementById('forecastCard');if(r){r.open=true;if(typeof horoAccToggle=='function')horoAccToggle(r)}(r||f)?.scrollIntoView({behavior:'smooth',block:'start'})};if(page!='home'){navTo('home',{period:'daily'});requestAnimationFrame(expand)}else if(period!='daily'){setPeriod('daily');requestAnimationFrame(expand)}else expand()}
+function desktopAuthAction(){openProfileModal()}
+function zodiacSVG(){let spokes='',dots='';for(let i=0;i<12;i++){const a=i*Math.PI/6,x1=60+38*Math.cos(a),y1=60+38*Math.sin(a),x2=60+55*Math.cos(a),y2=60+55*Math.sin(a),x=60+47*Math.cos(a+.26),y=60+47*Math.sin(a+.26);spokes+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;dots+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#f2c94c" stroke="none"/>`}return `<svg class="zodiac" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#f2c94c" stroke-width="1.4"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/>${spokes}</g>${dots}<path d="M72 42a22 22 0 1 0 8 30A26 26 0 0 1 72 42z" fill="#f2c94c"/></svg>`}
+function nav(){if(apAuthGateSync()){document.getElementById('nav').innerHTML='';const dn0=document.getElementById('desktopNav');if(dn0)dn0.innerHTML='';const us0=document.getElementById('upgradeSlot');if(us0)us0.innerHTML='';const af0=document.getElementById('appFooter');if(af0)af0.innerHTML='';return}document.getElementById('nav').innerHTML=[['home','⌂ '+t('home')],['life','✦ '+apm('jataka')],['match','♡ '+(lang=='en'?'Match':t('match'))],['ai','🎙 '+apm('aiVoice')],['hub','☰ '+apm('allTools')]].map(([k,v])=>`<button class="${page==k||(k=='hub'&&page=='tools')?'on':''}" onclick="go('${k}')">${v}</button>`).join('');
+const dn=document.getElementById('desktopNav');if(dn)dn.innerHTML=`<button class="${page=='home'?'on':''}" onclick="navTo('home',{period:'daily',requireAuth:true})">${ui('dailyHoro')}</button><button class="${page=='life'?'on':''}" onclick="go('life')">${apm('jataka')}</button><button class="${page=='match'?'on':''}" onclick="go('match')">${t('match')}</button><button onclick="goPanchanga()">${t('panchanga')}</button><button class="${page=='ai'?'on':''}" onclick="go('ai')">${apm('aiVoice')}</button><button class="${page=='hub'||page=='tools'?'on':''}" onclick="toggleDrawer()">${hub('allTools')} ▾</button>`;
+const us=document.getElementById('upgradeSlot');if(us)us.innerHTML=upgradeBtnHTML();const af=document.getElementById('appFooter');if(af)af.innerHTML=helpFooterHTML();
+const av=document.getElementById('profileAvatar');if(av){const nm=session&&acct().profile&&acct().profile.name;av.textContent=session?String(nm||session.email||'A').trim().charAt(0).toUpperCase():'◉';av.setAttribute('aria-label',t('profile'));av.title=t('profile')}
+const da=document.getElementById('desktopAuth');if(da){da.classList.add('hidden');da.textContent=session?t('profile'):t('signin')}}
+function go(p){navTo(p)}
+function openOwnerCenter(){apCloseAllModals();apProfileModalOpen=false;apOwnerCenterOpen=false;if(!(session&&session.owner)){navTo('home');return}histSaveScroll();page='owner';try{history.pushState(routeState(0),'',routeUrl(routeState(0)))}catch(e){}render();scrollTo(0,0);if(typeof loadOwner=='function')loadOwner()}
+let apPendingRoute=null;
+function authFeatureName(p){return p=='ai'?apm('aiVoice'):p=='match'?t('match'):p=='life'?apm('jataka'):p=='profile'?t('profile'):ui('dailyHoro')}
+function openAuthPrompt(target,opts){opts=opts||{};apPendingRoute=null;authMode=opts.authMode=='signup'?'signup':'signin';page='home';histReplace();render();scrollTo(0,0)}
+function closeAuthPrompt(clearPending){apPendingRoute=null}
+function chooseAuthMode(mode){authMode=mode=='signup'?'signup':'signin';page='home';histReplace();render();setTimeout(()=>{const email=document.getElementById('email');try{if(email)email.focus({preventScroll:true})}catch(e){}},60)}
+function apUnlockAfterLogin(){apPendingRoute=null;page='home';period='daily';apAuthGateSync();histReplace();const p=acct().profile;if(p&&typeof recalculateAllAstroPulseSections=='function')recalculateAllAstroPulseSections(p);else{render();if(typeof openProfileModal=='function')openProfileModal()}scrollTo(0,0);if(typeof apShowUpdateDownload=='function')apShowUpdateDownload();if(typeof apCheckUpdate=='function')apCheckUpdate()}
+function consumePendingRoute(fallback){apUnlockAfterLogin()}
+function entitlementActive(name){const a=acct();if(isFamily()||a.lifetime)return true;const e=(a.entitlements||{})[name];if(e===true)return true;if(typeof e=='string')return Date.parse(e)>Date.now();if(e&&typeof e=='object'&&e.until)return Date.parse(e.until)>Date.now();return false}
+function fullAccess(){const a=acct();return !!(a.pro||a.lifetime||isFamily())}
+function dailyWeeklyAccess(){return fullAccess()||entitlementActive('dailyWeekly')}
+function lockCard(title,preview,question,cta){return `<div class="lockcard"><h3>🔒 ${title}</h3><p>${preview}</p><p class="muted">${question}</p><p class="blur" aria-hidden="true">${t('blurText')}</p>${cta}</div>`}
+function level1Cards(h){const tr=h.transits,pa=h.panchanga,m=h.sections.meta||{};
+const dailyCTA=`<button onclick="unlockDaily()">${fmt('unlockDailyCTA',{n:num(5)})}</button> <button class="ghost" onclick="openPricing('trial')">${gtxt('upgrade')}</button>`;
+const proCTA=`<button onclick="openPricing('level2')">${gtxt('upgrade')}</button> <span class="muted">${t('level2Note')}</span>`;
+const pv=n=>pl(tr,n);
+if(period=='daily'){
+const remedyPlanet=[1,2,12,4,8].includes(tr.Saturn.house)?'Saturn':(!GOOD.Rahu.includes(tr.Rahu.house)?'Rahu':(!GOOD.Moon.includes(tr.Moon.house)?'Moon':'Jupiter'));
+return lockCard(t('career'),pv('Saturn')+'; '+pv('Sun')+'.',t('qCareer'),dailyCTA)
++lockCard(t('money'),pv('Jupiter')+'; '+pv('Venus')+'.',t('qMoney'),dailyCTA)
++lockCard(t('love'),pv('Venus')+'; '+fmt('moonHouse',{house:housePhrase(tr.Moon.house)})+' ('+houseTheme(tr.Moon.house)+').',t('qLove'),dailyCTA)
++lockCard(t('health'),pv('Mars')+'; '+pv('Saturn')+'.',t('qHealth'),dailyCTA)
++lockCard(t('timing'),fmt('cautionFree',{rahu:pa.rahu,yama:pa.yamaganda,gulika:pa.gulika}),t('qTiming'),dailyCTA)
++lockCard(t('remedy'),fmt('remedyPreview',{planet:pv(remedyPlanet)}),t('qRemedy'),dailyCTA)
++lockCard(t('tomorrowTitle'),fmt('tomorrowPreview',{sign:rashiName(h.tomorrow.Moon.rashi),nak:nakName(h.tomorrow.Moon.nak),house:housePhrase(h.tomorrow.Moon.house)}),t('qTomorrow'),dailyCTA)}
+if(period=='weekly'&&m.best){
+return lockCard(t('bestWeekTitle'),m.best.weekday+' — '+fmt('moonInHouse',{sign:rashiName(m.best.moon.rashi),house:housePhrase(m.best.moon.house)})+'.',t('qBestWeek'),proCTA)
++lockCard(t('cautionWeekTitle'),m.caution.weekday+' — '+fmt('moonInHouse',{sign:rashiName(m.caution.moon.rashi),house:housePhrase(m.caution.moon.house)})+'.',t('qCautionWeek'),proCTA)
++lockCard(t('career')+t('weekSuffix'),pv('Saturn')+'; '+pv('Sun')+'.',t('qCareerWeek'),proCTA)
++lockCard(t('money')+t('weekSuffix'),pv('Jupiter')+'; '+pv('Venus')+'.',t('qMoneyWeek'),proCTA)
++lockCard(t('love')+' & '+t('health')+t('weekSuffix'),pv('Venus')+'; '+pv('Mars')+'.',t('qLoveHealthWeek'),proCTA)}
+if(period=='monthly'&&m.best){
+return lockCard(t('keyDatesTitle'),(m.sunIngress?fmt('sunChangePreview',{from:rashiName(m.sunIngress.from),to:rashiName(m.sunIngress.to)}):fmt('sunStayPreview',{sign:rashiName(tr.Sun.rashi)}))+' '+t('moonDaysCalc'),t('qKeyDates'),proCTA)
++lockCard(t('career')+t('monthSuffix'),pv('Saturn')+'; '+pv('Sun')+'.',t('qCareerMonth'),proCTA)
++lockCard(t('money')+t('monthSuffix'),pv('Jupiter')+'; '+pv('Venus')+'.',t('qMoneyMonth'),proCTA)
++lockCard(t('love')+' & '+t('health')+t('monthSuffix'),pv('Venus')+'; '+pv('Mars')+'.',t('qLoveHealthMonth'),proCTA)
++lockCard(t('remedy')+t('monthSuffix'),pv('Rahu')+'; '+pv('Saturn')+'.',t('qRemedyMonth'),proCTA)}
+if(period=='yearly'&&m.months){
+return lockCard(digits(t('outlookTitle')),m.months.map(x=>x.name+': '+fmt('sunIn',{sign:rashiName(x.sun.rashi)})).join(' · ')+'.',t('qOutlook'),proCTA)
++lockCard(t('signChangeTitle'),(m.ingress&&m.ingress.length?t('signChangeYes'):t('signChangeNo'))+' '+pv('Jupiter')+'; '+pv('Saturn')+'; '+pv('Rahu')+'.',t('qSignChange'),proCTA)
++lockCard(t('career')+' & '+t('money')+t('yearSuffix'),pv('Saturn')+'; '+pv('Jupiter')+'.',t('qCareerMoneyYear'),proCTA)
++lockCard(t('love')+', '+t('health')+' & '+t('remedy')+t('yearSuffix'),pv('Venus')+'; '+pv('Mars')+'.',t('qLoveHealthYear'),proCTA)}
+return ''}
+function vedicLabel(k){return (VEDIC_L[lang]||VEDIC_L.en)[k]||VEDIC_L.en[k]||k}
+function fmtDashaDate(date){const p=istParts(date);return digits(new Date(Date.UTC(p.y,p.m,p.d)).toLocaleDateString(LOCALE[lang],{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}))}
+function dashaBadge(p,c){const v=vimshottari(p,c);
+return `<span class="pill goldPill">${vedicLabel('activeDasha')}: ${planetName(v.current.lord)} ${vedicLabel('mahadasha')} · ${planetName(v.currentAntar.lord)} ${vedicLabel('antardasha')} (${vedicLabel('ends')} ${fmtDashaDate(v.currentAntar.end)})</span>`}
+function home(){const p=profile(),h=horo(),pa=h.panchanga,a=acct();const today=istDateKey(new Date());
+const unlocked=(period=='daily'||period=='weekly'?dailyWeeklyAccess():(fullAccess()||(typeof hasPaidTier=='function'&&hasPaidTier('level3'))))||(period=='daily'&&a.level2[today]);
+const level=isFamily()?t('fullAccess'):(a.planId?planDisplayName(a.planId):a.pro?t('pro'):digits(t('level1')));
+const highlight=(h.sections.freeOverall||h.line).split('. ').slice(0,2).join('. ')+'.';
+const icon={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>',heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>',cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3M14 15h3"/></svg>',grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>'};
+return `${viewingBanner()}
+${clickRow(t('namaste')+', '+esc(p.name)+' 🙏',`<div class="greetCard"><div><div class="muted">${fmtISTDate(new Date())} (IST)</div>
+<span class="pill goldPill">${rashiName(h.c.rashi)} · ${nakName(h.c.nak)} ${padaPhrase(h.c.pada)}</span><span class="pill">${h.c.chandraLagna?chandraLagnaLabel():vedicLabel('lagna')}: ${rashiName(h.c.lagnaRashi)} · ${nakName(h.c.lagnaNak)} ${padaPhrase(h.c.lagnaPada)}</span>
+<p>${highlight}</p><span class="pill">${ui('walletLevel',{credits:num(a.credits),level})}</span>
+<div class="luckyStrip" style="margin:10px 0"><div><span class="muted">${ui('luckyNo')}</span><div class="big">${num(h.lucky)}</div></div><div><span class="muted">${ui('colour')}</span><div class="big" style="font-size:20px"><span class="colourDot"></span>${h.color}</div></div><div><span class="muted">${t('mood')}</span><div class="big">${num(h.mood)}%</div></div></div>
+<p>${dashaBadge(p,h.c)}<span class="muted"> ${vedicLabel('mahadasha')} ${vedicLabel('ends')} ${fmtDashaDate(vimshottari(p,h.c).current.end)}</span></p></div>${zodiacSVG()}</div>`)}
+<div class="quickGrid"><button class="quickCard" onclick="openDailySimpleSummary()">${icon.sun}${ui('dailyHoro')}</button><button class="quickCard" onclick="go('match')">${icon.heart}${t('match')}</button><button class="quickCard" onclick="goPanchanga()">${icon.cal}${t('panchanga')}</button><button class="quickCard" onclick="go('hub')">${icon.grid}${apm('allTools')}</button></div>
+<div class="tabs" id="forecastTabs">${['daily','weekly','monthly','yearly'].map(x=>`<button class="${period==x?'on':''}" onclick="setPeriod('${x}')">${t(x)}</button>`).join('')}</div>
+<div id="forecastCard"><h2 class="homeCompactTitle">${t('today')} — ${t(period)}</h2>
+${horoscopeReportHTML(h,unlocked)}
+<button class="ghost" onclick="shareWA()">${t('shareWA')}</button> ${shareCardBtn('daily')}</div>
+${morningAlertCard()}
+${clickRow(apg('moonPhase'),moonTarotCard(p))}
+${clickRow(apf('numerology'),numerologyCard(p,h.c))}
+${clickRow(t('panchanga'),panchangaCard(),'panchangaRow')}
+${clickRow(hub('explore'),hubHomeCard())}
+${clickRow(apf('tools'),toolsHomeCard())}
+${clickRow(htxt('l1F1')+(lifeEntitled()?'':lockBadge('level1')),`<p class="muted">${t('lifeNote')}</p><button onclick="navTo('life')">${lifeEntitled()?t('lifeDownload'):htxt('samplePdf')}</button>`)}
+`}
+async function unlockDaily(){if(fullAccess()){const a=acct();a.level2[istDateKey(new Date())]=1;setAcct(a);render();return}try{const j=await api('spend',{cost:5,reason:'daily',dateKey:istDateKey(new Date())});applyServerUser(j.user,null);render()}catch(e){if(e.code=='insufficient_credits'){showToast(t('notEnoughPack'));go('profile')}else if(e.code=='blocked'){showToast(t('blocked'));signOut()}else showToast(t('serverError'))}}
+function shareWA(){const h=horo();open('https://wa.me/?text='+encodeURIComponent(fmt('shareText',{today:t('today'),rashi:rashiName(h.c.rashi),line:h.line,lucky:num(h.lucky),color:h.color})),'_blank')}
+function lifeLabel(k){const p=(window.AP_LANG_PACKS||{})[lang];return (p&&p.LIFE&&p.LIFE[k])||(LIFE_L[lang]||LIFE_L.en)[k]}
+function lifeEntitled(){const a=acct();return !!(isFamily()||a.lifetime||entitlementActive('lifePdf')||a.life||a.pro)}
+function lifeReport(){const p=profile(),c=chart(p),v=vimshottari(p,c);let years='',yearsText='';const by=+p.dob.slice(0,4);
+for(let age=0;age<=90;age+=5){const tr=transits(istNoon(by+age,0,15),c.rashi);
+const line=fmt('lifeYearLine',{year:num(by+age),jsign:rashiName(tr.Jupiter.rashi),jhouse:housePhrase(tr.Jupiter.house),ssign:rashiName(tr.Saturn.rashi),shouse:housePhrase(tr.Saturn.house),rsign:rashiName(tr.Rahu.rashi),rhouse:housePhrase(tr.Rahu.house),jtheme:houseTheme(tr.Jupiter.house),stheme:houseTheme(tr.Saturn.house)});
+years+=`<p><b>${num(by+age)}–${num(by+age+4)} (${t('ageWord')} ${num(age)}–${num(age+4)}):</b> ${line}</p>`;
+yearsText+=`${num(by+age)}-${num(by+age+4)} (${t('ageWord')} ${num(age)}-${num(age+4)}): ${line}\n\n`}
+const born=fmt('bornLine',{dob:digits(p.dob),time:digits(p.time),city:esc(p.city)});
+const bornText=fmt('bornLine',{dob:digits(p.dob),time:digits(p.time),city:p.city});
+const dashaRows=v.periods.map(x=>`<tr><td>${planetName(x.lord)} ${vedicLabel('mahadasha')}</td><td>${fmtDashaDate(x.start)}</td><td>${fmtDashaDate(x.end)}</td></tr>`).join('');
+const dashaText=v.periods.map(x=>`${planetName(x.lord)} ${vedicLabel('mahadasha')}: ${fmtDashaDate(x.start)} - ${fmtDashaDate(x.end)}`).join('\n');
+const text=`${t('lifePdfTitle')}\n\n${p.name}\n${bornText}\n${t('rashiWord')}: ${rashiName(c.rashi)}\n${vedicLabel('lagna')}: ${rashiName(c.lagnaRashi)} · ${nakName(c.lagnaNak)} ${padaPhrase(c.lagnaPada)}\n${t('nakshatra')}: ${nakName(c.nak)} ${padaPhrase(c.pada)}\n${t('sidMoonLon')}: ${digits(c.sid.toFixed(2))}° · ${t('lahiriBirth')} ${digits(c.ayan.toFixed(2))}°\n${vedicLabel('activeDasha')}: ${planetName(v.current.lord)} ${vedicLabel('mahadasha')} · ${planetName(v.currentAntar.lord)} ${vedicLabel('antardasha')} (${vedicLabel('ends')} ${fmtDashaDate(v.currentAntar.end)})\n\n${vedicLabel('dashaTimeline')}\n${dashaText}\n\n${t('lifeTimeline')}\n\n${yearsText}${t('lifeDisclaimer')}`;
+return{p,c,v,dashaRows,years,born,text}}
+function lifeActions(){return `<div class="noPrint row"><button class="ghost" onclick="apBack()">${t('back')}</button><button onclick="shareLife()">${lifeLabel('shareCopy')}</button><button class="ghost" onclick="printLife(this)">${lifeLabel('printPdf')}</button></div>`}
+function lifePage(){return jatakaPage()}
+async function shareLife(){const text=window._lifeText||lifeReport().text;
+if(navigator.share){try{await navigator.share({title:t('lifePdfTitle'),text});return}catch(e){if(e&&e.name=='AbortError')return}}
+try{await navigator.clipboard.writeText(text);showToast(lifeLabel('copied'));return}catch(e){}
+const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+try{document.execCommand('copy');showToast(lifeLabel('copied'))}catch(e){showToast(text)}ta.remove()}
+function printLife(){if(!lifeEntitled()){requirePaidPlan('level1','life');return}const rows=[...document.querySelectorAll('.jataka details')];const was=rows.map(d=>d.open);rows.forEach(d=>d.open=true);try{if(window.AstroAndroid&&window.AstroAndroid.printPdf)window.AstroAndroid.printPdf('AstroPulse_Life_Horoscope');else window.print()}catch(e){shareLife()}setTimeout(()=>rows.forEach((d,i)=>d.open=was[i]),1200)}
+function lifePDF(){navTo('life')}
+function matchPage(){return `<div class="card"><h1>${t('match')} — ${{en:'Ashtakoota',hi:'अष्टकूट',kn:'ಅಷ್ಟಕೂಟ',te:'అష్టకూటం',ta:'அஷ்டகூடம்'}[lang]||((window.AP_LANG_PACKS||{})[lang]||{}).ASHTA||'Ashtakoota'} / ${num(36)}</h1>
+<div class="matchGrid"><div class="personBox"><h3>${t('boyDetails')}</h3><label>${t('name')}</label><input id="bn" value=""></div><div><label>${t('dob')}</label><input id="bd" type="date" value=""><label>${t('timeWord')}</label><input id="bt" type="time" value="">${unknownTimeCheck('but',false,false)}<label>${t('city')}</label><input id="bc" list="cityList" value=""></div>
+<div class="personBox"><h3>${t('girlDetails')}</h3><label>${t('name')}</label><input id="gn" value=""><label>${t('dob')}</label><input id="gd" type="date" value=""><label>${t('timeWord')}</label><input id="gt" type="time" value="">${unknownTimeCheck('gut',false,false)}<label>${t('city')}</label><input id="gc" list="cityList" value="">${cityDatalist()}</div></div>
+<button style="width:100%" onclick="doMatch()">${t('matchBtn')}</button><div id="mres"></div></div>`}
+const GANA=["Deva","Manushya","Rakshasa","Manushya","Deva","Manushya","Deva","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva","Rakshasa","Deva","Rakshasa","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva"];
+const NADI=["Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya"];
+const YONI=["Horse","Elephant","Goat","Serpent","Serpent","Dog","Cat","Goat","Cat","Rat","Rat","Cow","Buffalo","Tiger","Buffalo","Tiger","Deer","Deer","Dog","Monkey","Mongoose","Monkey","Lion","Horse","Lion","Cow","Elephant"];
+const YONI_ENEMY={Horse:"Buffalo",Elephant:"Lion",Goat:"Monkey",Serpent:"Mongoose",Dog:"Deer",Cat:"Rat",Rat:"Cat",Cow:"Tiger",Buffalo:"Horse",Tiger:"Cow",Deer:"Dog",Monkey:"Goat",Mongoose:"Serpent",Lion:"Elephant"};
+const VARNA_RANK=[3,2,1,4,3,2,1,4,3,2,1,4],VARNA_NAME=["","Shudra","Vaishya","Kshatriya","Brahmin"];
+const VASHYA=["Chatushpada","Chatushpada","Manava","Jalachara","Vanachara","Manava","Manava","Keeta","Manava","Chatushpada","Manava","Jalachara"];
+const RASHI_LORD=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const FRIENDS={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun","Moon","Jupiter"],Mercury:["Sun","Venus"],Jupiter:["Sun","Moon","Mars"],Venus:["Mercury","Saturn"],Saturn:["Mercury","Venus"]};
+const ENEMIES={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"]};
+function kootaName(x){const p=(window.AP_LANG_PACKS||{})[lang];return (p&&p.KOOTA&&p.KOOTA[x])||(KOOTA_L[lang]||KOOTA_L.en)[x]||x}
+function manglik(p,c){const utc=birthUtc(p);const marsRashi=Math.floor(sidLon('Mars',utc)/30);
+const houseMoon=((marsRashi-c.rashi+12)%12)+1,houseLagna=((marsRashi-c.lagnaRashi+12)%12)+1;
+const bad=[1,2,4,7,8,12];
+return{house:houseMoon,houseMoon,houseLagna,isMoon:bad.includes(houseMoon),isLagna:bad.includes(houseLagna),
+is:bad.includes(houseMoon)||bad.includes(houseLagna),marsRashi}}
+function doMatch(){if(!bd.value||!gd.value){showToast(t('fillBothDob'));return}
+const bp={name:(document.getElementById('bn')?.value||'').trim(),dob:bd.value,time:bt.value||'12:00',unknownTime:!!document.getElementById('but')?.checked,city:bc.value},gp={name:(document.getElementById('gn')?.value||'').trim(),dob:gd.value,time:gt.value||'12:00',unknownTime:!!document.getElementById('gut')?.checked,city:gc.value};
+const b=chart(bp),g=chart(gp),bm=manglik(bp,b),gm=manglik(gp,g);
+const taraCount=(from,to)=>(((to-from+27)%27)+1)%9,taraGood=n=>[0,2,4,6,8].includes(n);
+const bLord=RASHI_LORD[b.rashi],gLord=RASHI_LORD[g.rashi];let maitri;
+if(bLord==gLord)maitri=5;else{const bf=FRIENDS[bLord].includes(gLord),gf=FRIENDS[gLord].includes(bLord),be=ENEMIES[bLord].includes(gLord),ge=ENEMIES[gLord].includes(bLord);
+maitri=bf&&gf?5:bf||gf?4:be&&ge?0:be||ge?1:3}
+const ganaM={Deva:{Deva:6,Manushya:5,Rakshasa:1},Manushya:{Deva:5,Manushya:6,Rakshasa:0},Rakshasa:{Deva:1,Manushya:0,Rakshasa:6}};
+const dist=((g.rashi-b.rashi+12)%12)+1,distRev=((b.rashi-g.rashi+12)%12)+1;
+const bhakootBad=[[2,12],[12,2],[5,9],[9,5],[6,8],[8,6]].some(x=>x[0]==dist&&x[1]==distRev);
+const rows=[['Varna',1,VARNA_RANK[b.rashi]>=VARNA_RANK[g.rashi]?1:0,kootaName(VARNA_NAME[VARNA_RANK[b.rashi]])+' × '+kootaName(VARNA_NAME[VARNA_RANK[g.rashi]])],
+['Vashya',2,VASHYA[b.rashi]==VASHYA[g.rashi]?2:(VASHYA[b.rashi]=='Vanachara'||VASHYA[g.rashi]=='Vanachara')?0.5:1,kootaName(VASHYA[b.rashi])+' × '+kootaName(VASHYA[g.rashi])],
+['Tara',3,(taraGood(taraCount(g.nak,b.nak))?1.5:0)+(taraGood(taraCount(b.nak,g.nak))?1.5:0),t('birthStarCount')],
+['Yoni',4,YONI[b.nak]==YONI[g.nak]?4:YONI_ENEMY[YONI[b.nak]]==YONI[g.nak]?0:2,kootaName(YONI[b.nak])+' × '+kootaName(YONI[g.nak])],
+['Graha Maitri',5,maitri,planetName(bLord)+' × '+planetName(gLord)],
+['Gana',6,ganaM[GANA[b.nak]][GANA[g.nak]],kootaName(GANA[b.nak])+' × '+kootaName(GANA[g.nak])],
+['Bhakoot',7,bhakootBad?0:7,fmt('rashiDistance',{a:num(dist),b:num(distRev)})],
+['Nadi',8,NADI[b.nak]==NADI[g.nak]?0:8,kootaName(NADI[b.nak])+' × '+kootaName(NADI[g.nak])]];
+const total=rows.reduce((s,r)=>s+r[2],0);
+const quality=total>=28?ui('excellent'):total>=21?ui('goodMatch'):ui('averageMatch');
+window._matchScore=total;mres.innerHTML=(typeof apBirthBanner=='function'?apBirthBanner(bp)+apBirthBanner(gp):'')+`<div class="scoreHead"><div class="big">${num(total)} / ${num(36)}</div><span class="scoreBadge ${total>=21?'scoreGood':'scoreMid'}">${quality}</span></div><p>${shareCardBtn('match')}</p><p>${t('boy')}: ${rashiName(b.rashi)}, ${nakName(b.nak)} ${padaPhrase(b.pada)}<br>${t('girl')}: ${rashiName(g.rashi)}, ${nakName(g.nak)} ${padaPhrase(g.pada)}</p>
+<table>${rows.map(r=>`<tr><td>${kootaName(r[0])}<br><span class="muted">${r[3]}</span></td><td>${num(r[2])} / ${num(r[1])}</td></tr>`).join('')}</table>
+<p>${t('boy')}: ${vedicLabel('lagna')} ${rashiName(b.lagnaRashi)} · Mars ${rashiName(bm.marsRashi)} — ${vedicLabel('fromMoon')} ${housePhrase(bm.houseMoon)} (${bm.isMoon?t('present'):t('notPresent')}), ${vedicLabel('fromLagna')} ${housePhrase(bm.houseLagna)} (${bm.isLagna?t('present'):t('notPresent')})<br>
+${t('girl')}: ${vedicLabel('lagna')} ${rashiName(g.lagnaRashi)} · Mars ${rashiName(gm.marsRashi)} — ${vedicLabel('fromMoon')} ${housePhrase(gm.houseMoon)} (${gm.isMoon?t('present'):t('notPresent')}), ${vedicLabel('fromLagna')} ${housePhrase(gm.houseLagna)} (${gm.isLagna?t('present'):t('notPresent')})</p>
+<div class="doshaPills"><span class="doshaPill">Manglik: ${bm.is||gm.is?t('present'):t('notPresent')}</span><span class="doshaPill">${t('nadiDosha')}: ${NADI[b.nak]==NADI[g.nak]?fmt('sameNadi',{nadi:kootaName(NADI[b.nak])}):t('notPresent')}</span><span class="doshaPill">${t('bhakootDosha')}: ${bhakootBad?t('present'):t('notPresent')}</span></div>
+${(bp.unknownTime||gp.unknownTime)?`<p class="muted">${unknownTimeLabel()} — ${bp.unknownTime?t('boy'):''}${bp.unknownTime&&gp.unknownTime?' + ':''}${gp.unknownTime?t('girl'):''}</p>`:''}${matchExtraHTML(bp,b,gp,g)}${synastryCard(bp,gp)}<p class="muted">${t('matchNote')}</p>
+${(fullAccess()||entitlementActive('matchUnlimited'))?`<p>${t('remedyFull')}</p>`:`<button onclick="unlockRemedy()">${fmt('remedyUnlockBtn',{n:num(20)})}</button>`}`+(typeof apLegalNote=='function'?apLegalNote():'')}
+async function unlockRemedy(){if(fullAccess()||entitlementActive('matchUnlimited')){showToast(t('remedyUnlocked'));render();return}try{const j=await api('spend',{cost:20,reason:'remedy'});applyServerUser(j.user,null);showToast(t('remedyUnlocked'));render()}catch(e){if(e.code=='insufficient_credits'){showToast(t('notEnoughCredits'));go('profile')}else if(e.code=='blocked'){showToast(t('blocked'));signOut()}else showToast(t('serverError'))}}
+function apChips(){const p=(window.AP_LANG_PACKS||{})[lang];return (p&&p.CHIPS)||AP_CHIPS[lang]||AP_CHIPS.en}
+function apChip(el){const q=document.getElementById('q');if(q){q.value=el.dataset.q;q.focus()}}
+function aiPage(){const a=acct();const chat=store('ap_chat_'+acctKey(),[]);
+const bubbles=chat.map(m=>{const isQ=m.startsWith(t('questionWord')+':')||m.startsWith('Question:');const clean=m.replace(/^[^:]{1,40}:\s*/,'');return isQ?`<div class="bubble userBubble">${esc(clean)}</div>`:`<div class="bubble aiBubble"><b>✦ AstroPulse ${t('ai')}</b><br>${esc(clean)}</div>`}).join('');
+return `<div class="card"><div class="aiHead"><div><h1>✦ ${t('ai')}</h1><p class="muted">${fmt('aiIntro',{n:num(5)})}</p></div><span class="pill goldPill">${t('wallet')}: ${num(a.credits)} ${t('credits')}</span></div>
+${personaPills()}<div class="chat" id="chat">${bubbles}</div>
+<div class="chips">${Object.values(apChips()).map(c=>`<button type="button" class="ghost" data-q="${esc(c)}" onclick="apChip(this)">${esc(c.split(':')[0])}</button>`).join('')}</div>
+${voiceControlsHTML()}<div class="askRow"><input id="q" placeholder="${t('aiPlaceholder')}" onkeydown="if(event.key=='Enter')askAI()"><button id="askBtn" onclick="askAI()">${t('ask')}</button></div></div>`}
+function localAIAnswer(qRaw,p,h){const c=h.c,tr=h.transits,q=qRaw.toLowerCase();
+let ans=fmt('aiStart',{name:p.name,rashi:rashiName(c.rashi),nak:nakName(c.nak),pada:padaPhrase(c.pada),date:fmtISTDate(new Date()),sign:rashiName(tr.Moon.rashi),mnak:nakName(tr.Moon.nak),house:housePhrase(tr.Moon.house)})+' ';
+const has=(...ws)=>ws.some(w=>q.includes(w));
+ans+=has('career','job','करियर','नौकरी','ವೃತ್ತಿ','ಕೆಲಸ','వృత్తి','ఉద్యోగం','தொழில்','வேலை')?h.sections.career:
+has('money','wealth','धन','पैसा','ಹಣ','ಡಬ್ಬು','ಡಬ್ಭು','పణం','பணம்')?h.sections.money:
+has('marriage','love','विवाह','प्रेम','ವಿವಾಹ','ಪ್ರೀತಿ','వివాహం','ప్రేమ','திருமணம்','காதல்')?h.sections.love+' '+t('aiMarriageExtra'):
+has('health','स्वास्थ्य','ಆರೋಗ್ಯ','ఆరోగ్యం','ஆரோக்கியம்')?h.sections.health:
+h.sections.overall+' '+h.sections.timing;
+return ans+' '+fmt('aiEnd',{remedy:h.sections.remedy})}
+async function askAI(){const qEl=document.getElementById('q'),btn=document.getElementById('askBtn');const qRaw=(qEl?qEl.value:'').trim();
+if(!qRaw){if(qEl)qEl.focus();return}
+const p=profile();if(!p){go('profile');return}
+if(acct().aiFreeUsed&&!requirePaidPlan('trial','ai'))return;
+const h=horo('daily'),c=h.c,tr=h.transits;
+const v=vimshottari(p,c);
+const chartSummary=((aiPersona()=='prashna'?prashnaSummary()+'; ':'')+personaInstruction()+'; Janma Rashi: '+RASHI[c.rashi]+'; Lagna: '+RASHI[c.lagnaRashi]+'; Nakshatra: '+NAK[c.nak]+' Pada '+c.pada+'; Active Mahadasha: '+v.current.lord+' until '+istDateKey(v.current.end)+'; Active Antardasha: '+v.currentAntar.lord+' until '+istDateKey(v.currentAntar.end)+'; Today transits from Janma Rashi: '+['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].map(n=>n+' in '+RASHI[tr[n].rashi]+', house '+tr[n].house).join('; ')).slice(0,800);
+if(btn){btn.disabled=true;btn.textContent=t('loading')}
+try{
+ const j=await api('askAI',{question:qRaw.slice(0,400),language:lang,persona:aiPersona(),chartSummary});
+ applyServerUser(j.user,null);
+ const chat=store('ap_chat_'+acctKey(),[]);chat.push(t('questionWord')+': '+qRaw,'AstroPulse: '+j.answer);save('ap_chat_'+acctKey(),chat);render();maybeSpeakAI(j.answer);
+}catch(e){
+ if(e.code=='insufficient_credits'){showToast(t('notEnoughCredits'));go('profile');return}
+ if(e.code=='blocked'){showToast(t('blocked'));signOut();return}
+ if(e.code=='auth'){showToast(t('pleaseAuth'));return}
+ const localAns=localAIAnswer(qRaw,p,h);if(!acct().aiFreeUsed){try{const fj=await api('markFreeAI',{});applyServerUser(fj.user,null)}catch(_e){const aa=acct();aa.aiFreeUsed=true;setAcct(aa)}}const chat=store('ap_chat_'+acctKey(),[]);chat.push(t('questionWord')+': '+qRaw,'AstroPulse: '+localAns);save('ap_chat_'+acctKey(),chat);render();maybeSpeakAI(localAns);
+}finally{const b=document.getElementById('askBtn');if(b){b.disabled=false;b.textContent=t('ask')}}}
+let apOwnerData=null,apOwnerLoading=false,apSyncing=false,apUserSearch='';
+let apUsersOpen = false;let apPaysOpen = false;let apPendingOpen = false;
+let apFamilyOpen = false;
+let apFamilySearch = '';
+async function api(action,data){const tok=localStorage.getItem('ap_token')||'';const headers={...(tok?{Authorization:'Bearer '+tok}:{}),...((session&&session.email)?{'X-AstroPulse-Email':session.email}:{})};const safeRetry=['sync','saveProfile','updateUserProfile','updateFamilyProfile','submitPayment','login','claimLocal','ownerList','getOwnerDashboardBundle','block','markFreeAI'].includes(action);const longRun=action=='askAI'?30000:(action=='submitPayment'?15000:4000);return apiFetchWithRetry(window.apApi('/api/backend'),{action,...(data||{})},{headers,attempts:safeRetry?2:1,delay:350,timeoutMs:longRun})}
+function profileSyncData(){const a=acct();if(!a.profile)return null;const c=chart(a.profile);return{...a.profile,rashi:RASHI[c.rashi],lagna:RASHI[c.lagnaRashi],nakshatra:NAK[c.nak],pada:String(c.pada)}}
+function applyServerUser(u,pays){if(!u||!session)return;const a=acct();if(u.profile&&u.profile.name&&(!a.profile||(+u.profile.updatedAt||0)>(+a.profile.updatedAt||0)))a.profile={name:u.profile.name,gender:u.profile.gender||'',dob:u.profile.dob||'',time:u.profile.time||'',unknownTime:!!u.profile.unknownTime,city:u.profile.city||'',state:u.profile.state||'',country:u.profile.country||'',lat:u.profile.lat,lon:u.profile.lon,tz:u.profile.tz||'',relation:u.profile.relation||'',rashi:u.profile.rashi||'',lagna:u.profile.lagna||'',nakshatra:u.profile.nakshatra||'',pada:u.profile.pada||'',updatedAt:+u.profile.updatedAt||0};if(!isFamily()){if(typeof u.credits=='number')a.credits=u.credits;a.pro=!!u.pro;a.life=!!u.life;a.planId=u.planId||a.planId||'';a.planTier=u.planTier||a.planTier||'';a.planExpiresAt=u.planExpiresAt||null;a.entitlements=u.entitlements||a.entitlements||{};a.lifetime=!!(u.lifetime||u.planId=='lifetime_999'||u.planTier=='lifetime');a.aiFreeUsed=!!u.aiFreeUsed}a.level2={...(a.level2||{}),...(u.level2||{})};if(pays)a.payments=pays;setAcct(a)}
+async function syncAccount(renderAfter){if(!session||apSyncing)return;if(!localStorage.getItem('ap_token')){await autoClaim();if(!localStorage.getItem('ap_token'))return}apSyncing=true;try{let j=await api('sync',{profile:profileSyncData(),device:navigator.userAgent.slice(0,160),language:lang});
+const localPays=(acct().payments||[]).filter(x=>x.status=='pending'&&!(j.payments||[]).some(y=>y.order==x.order));
+await Promise.allSettled(localPays.map(x=>api('submitPayment',{sender:x.sender,utr:x.utr,email:x.email||session.email,plan:x.plan,order:x.order,shot:x.shot||'',device:navigator.userAgent.slice(0,160)})))
+if(localPays.length)j=await api('sync',{profile:profileSyncData(),device:navigator.userAgent.slice(0,160),language:lang});
+applyServerUser(j.user,j.payments);clearProfileSyncQueue();if(renderAfter)render()}catch(e){if(e.code=='blocked'){showToast(t('blocked'));signOut()}else if(acct().profile)queueProfileSync(acct().profile)}finally{apSyncing=false}}
+let apOwnerError=false;
+function apOwnerSnapshotSave(d){try{const slim={payments:(d.payments||[]).map(x=>{const{shot,...r}=x||{};return r}),users:d.users||[],at:Date.now()};localStorage.setItem('ap_owner_snapshot',JSON.stringify(slim))}catch(e){}}
+function apOwnerSnapshotLoad(){try{const d=JSON.parse(localStorage.getItem('ap_owner_snapshot')||'null');if(d&&Array.isArray(d.users))return{payments:Array.isArray(d.payments)?d.payments:[],users:d.users,cached:true}}catch(e){}return null}
+async function loadOwnerDashboard(force){if(!session||!session.owner||apOwnerLoading)return;
+if(!apOwnerData){const snap=apOwnerSnapshotLoad();if(snap)apOwnerData=snap}
+try{if(!localStorage.getItem('ap_token')){await autoClaim();if(!localStorage.getItem('ap_token')){apOwnerData=apOwnerSnapshotLoad()||{payments:[],users:[],error:true};apOwnerError=true;return}}apOwnerLoading=true;apOwnerError=false;const j=await api('getOwnerDashboardBundle',{});apOwnerData={payments:Array.isArray(j&&j.payments)?j.payments.filter(Boolean):[],users:Array.isArray(j&&j.users)?j.users.filter(Boolean):[],stats:(j&&j.stats)||null};apOwnerSnapshotSave(apOwnerData)}catch(e){apOwnerError=true;apOwnerData=apOwnerSnapshotLoad()||apOwnerData||{payments:[],users:[],error:true};if(apOwnerData)apOwnerData.error=true}finally{apOwnerLoading=false;try{render()}catch(e){}}}
+async function loadOwner(){return loadOwnerDashboard()}
+function retryOwner(){apOwnerError=false;loadOwnerDashboard(true)}
+function ownerSection(){if(!localStorage.getItem('ap_token'))return needPwCard();if(!apOwnerData){apOwnerData=apOwnerSnapshotLoad();if(!apOwnerData){loadOwner();return `<div class="card"><h2>${t('ownerDash')}</h2><p class="muted">${t('loading')}</p><button onclick="retryOwner()">🔄 Retry</button></div>`}loadOwner()}
+const pays=(Array.isArray(apOwnerData.payments)?apOwnerData.payments:[]).filter(Boolean),users=(Array.isArray(apOwnerData.users)?apOwnerData.users:[]).filter(Boolean),blocked=users.filter(u=>u.blocked).length,family=users.filter(u=>u.family).length,regular=users.length-family;
+const pendingPays=pays.filter(x=>x.status=='pending'),histPays=pays.filter(x=>x.status!='pending');
+const payCard=x0=>{const x=x0||{};return `<div class="card"><b>${esc(x.sender||'')}</b> — ${planLabel(x.plan)} ₹${num(x.amount)}<br>UTR ${esc(x.utr)} · ${t('orderWord')} ${esc(x.order)}<br>${esc(x.email)} · ${esc(x.account)} · ${statusLabel(x.status)}<br><span class="muted">${digits(String(x.at||'').slice(0,16).replace('T',' '))}</span>
+${x.shot?`<br><img src="${x.shot}" style="max-width:260px;border-radius:10px">`:''}
+${x.status=='pending'?`<br><button onclick="approvePay('${esc(x.order||'')}',true)">${t('approve')}</button><button class="ghost" onclick="approvePay('${esc(x.order||'')}',false)">${t('reject')}</button>`:''}</div>`};
+const isTestUser=u=>{const e=String(u.email||'').toLowerCase(),n=String((u.profile||{}).name||'').trim().toUpperCase();
+return e.endsWith('@example.com')||e.startsWith('test')||e.startsWith('testdelete')||e.startsWith('ai-fallback-test')||e.startsWith('test-payment-')||n=='TEST'||n=='TEST DELETE'};
+const regularUsers = users.filter(u => !u.family && !isTestUser(u))
+  .sort((a,b)=>String(b.lastActive||b.createdAt||'').localeCompare(String(a.lastActive||a.createdAt||'')));
+const realUsers=regularUsers;
+const familyUsers = users.filter(u => u.family);
+const q=apUserSearch.trim().toLowerCase();
+const shown=q?regularUsers.filter(u=>JSON.stringify(u).toLowerCase().includes(q)):regularUsers.slice(0,20);
+const fq=apFamilySearch.toLowerCase();const shownFamily=familyUsers.filter(u=>!fq||JSON.stringify(u).toLowerCase().includes(fq));
+const userCard=u0=>{const u=u0||{},pr=u.profile||{};return `<div class="card"><b>${esc(pr.name||u.email||'')}</b> · ${esc(u.email||'')}<br>
+${pr.dob?`${t('dob')}: ${digits(pr.dob)} ${digits(pr.time||'')} · ${esc(pr.city||'')} · ${esc(genderLabel(pr.gender))}${pr.relation?' · '+esc(typeof apRelationLabel=='function'?apRelationLabel(pr.relation):pr.relation):''}<br>`:''}
+${pr.rashi?`${t('janmaRashi')}: ${esc(pr.rashi)} · ${t('nakshatra')}: ${esc(pr.nakshatra||'')} ${t('pada')} ${digits(pr.pada||'')}<br>`:''}
+${t('planWord')}: <span class="planBadge">${u.family?t('fullAccess'):esc(planLabel(u.planId||u.planTier||(u.pro?'Pro Monthly':u.life?'Life Horoscope':''))||t('level1'))}</span>${u.planExpiresAt?' · '+digits(String(u.planExpiresAt).slice(0,10)):''} · ${t('wallet')}: ${num(u.credits??15)} ${t('credits')}<br>
+<span class="muted">${t('createdWord')}: ${digits(String(u.createdAt||'').slice(0,10))} · ${t('lastActive')}: ${digits(String(u.lastActive||'').slice(0,16).replace('T',' '))}<br>${t('deviceWord')}: ${esc(String(u.device||'').slice(0,90))}</span><br>
+<button type="button" class="ghost" onclick="openOwnerEdit('${esc(u.email||'')}',${u.family?'true':'false'})">${typeof apEditTxt=='function'?apEditTxt('edit'):'Edit'} ✏️</button>${u.email!=session.email?`<button class="ghost" onclick="blockAcct('${esc(u.email||'')}',${u.blocked?'false':'true'})">${u.blocked?t('unblock'):t('block')}</button>`:''}</div>`};
+return `<div class="card"><h2>${t('ownerDash')}</h2><button class="ghost" onclick="retryOwner()">${t('refresh')}</button>${(apOwnerError||apOwnerData.error)?`<p class="muted">${t('serverError')}${apOwnerData.cached?' (cached)':''}</p><button onclick="retryOwner()">Retry</button>`:''}
+<p>${t('totalUsers')}: ${num(realUsers.length)} · ${t('familyAccounts')}: ${num(familyUsers.length)} · ${t('pendingPayments')}: ${num(pendingPays.length)} · ${t('blockedWord')}: ${num(blocked)}</p>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>${t('manualApproval')} (${num(pendingPays.length)})</h3><button class="${apPendingOpen ? 'ghost' : ''}" onclick="apPendingOpen=!apPendingOpen;render()">${apPendingOpen ? ownerTxt('hide') : ownerTxt('open')}</button></div><p class="muted">${ownerTxt('showing')}</p>${apPendingOpen?(pendingPays.length?pendingPays.map(payCard).join(''):`<p class="muted">${ownerTxt('noPending')}</p>`):`<p class="muted">${ownerTxt('pending')}: ${num(pendingPays.length)}</p>`}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>${ownerTxt('approvedRejected')} (${num(histPays.length)})</h3><button class="${apPaysOpen ? 'ghost' : ''}" onclick="apPaysOpen=!apPaysOpen;render()">${apPaysOpen ? ownerTxt('hide') : ownerTxt('open')}</button></div>${apPaysOpen?(histPays.length?histPays.map(payCard).join(''):`<p class="muted">${ownerTxt('noHist')}</p>`):`<p class="muted">${t('statusApproved')}: ${num(histPays.filter(x=>x.status=='approved').length)} · ${t('statusRejected')}: ${num(histPays.filter(x=>x.status=='rejected').length)}</p>`}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>${t('totalUsers')} (${num(regularUsers.length)})</h3><button class="${apUsersOpen ? 'ghost' : ''}" onclick="apUsersOpen=!apUsersOpen;render()">${apUsersOpen ? ownerTxt('hide') : ownerTxt('open')}</button></div>
+${apUsersOpen?`<input id="usearch" placeholder="${t('searchUsers')}" value="${esc(apUserSearch)}" oninput="apUserSearch=this.value;render();const el=document.getElementById('usearch');el.focus();el.setSelectionRange(el.value.length,el.value.length)">`:`<p class="muted">${ownerTxt('activeReal')}: ${num(realUsers.length)} · ${ownerTxt('showingTop')} · ${ownerTxt('blocked')}: ${num(realUsers.filter(u => u.blocked).length)}</p>`}
+${apUsersOpen?((!q&&realUsers.length>20)?`<p class="muted">${ownerTxt('showingTopNote')}</p>`:'')+shown.map(userCard).join(''):''}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>${t('familyAccounts')} (${num(familyUsers.length)})</h3><button class="${apFamilyOpen ? 'ghost' : ''}" onclick="apFamilyOpen=!apFamilyOpen;render()">${apFamilyOpen ? ownerTxt('hide') : ownerTxt('open')}</button></div>
+${apFamilyOpen?`<input id="fsearch" placeholder="${t('searchUsers')}" value="${esc(apFamilySearch)}" oninput="apFamilySearch=this.value;render();const el=document.getElementById('fsearch');el.focus();el.setSelectionRange(el.value.length,el.value.length)">`:`<p class="muted">${ownerTxt('familyKeys')}: ${num(familyUsers.length)} · ${ownerTxt('blocked')}: ${num(familyUsers.filter(u => u.blocked).length)}</p>`}
+${apFamilyOpen?shownFamily.map(userCard).join(''):''}
+${(()=>{try{return typeof guardianOwnerHTML=='function'?guardianOwnerHTML():''}catch(e){return ''}})()}
+${(()=>{try{return typeof greetingOwnerHTML=='function'?greetingOwnerHTML():''}catch(e){return ''}})()}
+</div>`}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let apClaiming=false,apNeedPw=false,apAuthEmail='';
+async function autoClaim(){if(!session||localStorage.getItem('ap_token')||apClaiming)return;const users=store('ap_users',{});const lh=users[session.email];
+if(!lh||isFamily()){apNeedPw=true;render();return}
+apClaiming=true;try{const j=await api('claimLocal',{email:session.email,localHash:lh,device:navigator.userAgent.slice(0,160)});localStorage.setItem('ap_token',j.token);apNeedPw=false;applyServerUser(j.user,null);await syncAccount(false);apUnlockAfterLogin()}catch(e){apNeedPw=true;render()}finally{apClaiming=false}}
+function needPwCard(){return '';if(!session||localStorage.getItem('ap_token'))return '';return `<div class="card"><h2>${t('signinContinue')}</h2><p class="muted">${t('signinContinueNote')}</p><label>${t('email')}</label><input id="cemail2" type="email" value="${esc(session.email)}" readonly><label>${t('password')}</label><input id="cpw" type="password" autocomplete="current-password" placeholder="${t('yourPassword')}"><button onclick="continueSignIn()">${t('signin')}</button></div>`}
+async function continueSignIn(){const pw=document.getElementById('cpw').value;if(!pw){showToast(t('enterEmailPw'));return}const e=session.email,h=await sha(pw),users=store('ap_users',{});
+try{const j=await api('login',{email:e,password:pw,claim:!!(users[e]&&users[e]===h),device:navigator.userAgent.slice(0,160)});localStorage.setItem('ap_token',j.token);session={email:e,identifier:(session&&session.identifier)||e,family:!!j.family,owner:!!j.owner};save('ap_session',session);apNeedPw=false;apOwnerData=null;applyServerUser(j.user,null);await syncAccount(false);apUnlockAfterLogin()}catch(err){showToast(err.code=='blocked'?t('blocked'):(err.code=='wrong'||err.code=='not_found')?t('wrongAuth'):t('serverError'))}}
+async function signIn(btn){if(btn&&setButtonBusy(btn,true,'Signing in...')===false)return;try{return await signInInner()}finally{if(btn)setButtonBusy(btn,false)}}
+async function signInInner(){const idn=apNormalizeIdentifier(document.getElementById('email').value),pw=document.getElementById('pw').value;
+if(!idn){showToast(authTxt('valid'),'error');return}
+if(!pw){showToast(t('enterEmailPw'));return}
+const e=idn.key;apAuthEmail=idn.display;
+const h=await sha(pw);const users=store('ap_users',{});
+try{const j=await api('login',{email:e,identifier:idn.display,password:pw,claim:!!(users[e]&&users[e]===h),device:navigator.userAgent.slice(0,160)});
+localStorage.setItem('ap_token',j.token);session={email:e,identifier:idn.display,family:!!j.family,owner:!!j.owner};save('ap_session',session);apNeedPw=false;apOwnerData=null;applyServerUser(j.user,null);await syncAccount(false);apUnlockAfterLogin();return}
+catch(err){if(err.code=='blocked')showToast(t('blocked'));else if(err.code=='wrong'||err.code=='not_found')showToast(t('wrongAuth'));else showToast(t('serverError'))}}
+async function signUp(btn){if(btn&&setButtonBusy(btn,true,'Creating account...')===false)return;try{return await signUpInner()}finally{if(btn)setButtonBusy(btn,false)}}
+async function signUpInner(){const termsAt=(typeof apRequireTerms=='function')?apRequireTerms('apTermsSignup'):null;if(!termsAt)return;
+const name=(document.getElementById('suName')?.value||'').trim(),dob=document.getElementById('suDob')?.value||'';
+const unknown=!!document.getElementById('suUnknown')?.checked,timeVal=document.getElementById('suTime')?.value||'';
+const idn=apNormalizeIdentifier(document.getElementById('email').value),pw=document.getElementById('pw').value;
+if(!name||!dob||(!timeVal&&!unknown)){showToast(t('fillProfile'),'error');return}
+if(!idn){showToast(authTxt('valid'),'error');return}
+if(!pw||pw.length<6){showToast(t('pwShort'));return}
+const e=idn.key;apAuthEmail=idn.display;
+const place=resolvePlace({city:(document.getElementById('pc')?.value||'Bangalore').trim()||'Bangalore',state:document.getElementById('pstate')?.value||'Karnataka',country:document.getElementById('pcountry')?.value||'India'});
+const prof={name,gender:'',dob,time:unknown?'12:00':timeVal,unknownTime:unknown,city:place.city||'Bangalore',state:place.state||'Karnataka',country:place.country||'India',lat:place.lat,lon:place.lon,tz:place.tz,relation:'',termsAccepted:true,termsAcceptedAt:termsAt,updatedAt:Date.now()};
+try{const c=chart(prof);prof.rashi=RASHI[c.rashi];prof.lagna=RASHI[c.lagnaRashi];prof.nakshatra=NAK[c.nak];prof.pada=String(c.pada)}catch(err){}
+const users=store('ap_users',{});
+let j;try{j=await api('register',{email:e,identifier:idn.display,password:pw,profile:prof,termsAccepted:true,termsAcceptedAt:termsAt,device:navigator.userAgent.slice(0,160)});
+localStorage.setItem('ap_token',j.token)}catch(err){if(err.code=='exists'){showToast(t('exists'));apAuthEmail=idn.display;authMode='signin';histReplace();render()}else showToast(t('serverError'));return}
+users[e]=await sha(pw);save('ap_users',users);
+session={email:e,identifier:idn.display,family:!!j.family,owner:!!j.owner};save('ap_session',session);apNeedPw=false;apOwnerData=null;
+const a=acct();a.profile=prof;setAcct(a);applyServerUser(j.user,null);const a2=acct();if(!a2.profile){a2.profile=prof;setAcct(a2)}
+await syncAccount(false);showToast(authTxt('created')+' ✓','success');apUnlockAfterLogin()}
+let apSignOutArmed=0;function confirmSignOut(){if(Date.now()-apSignOutArmed<4000){apSignOutArmed=0;signOut()}else{apSignOutArmed=Date.now();showToast(t('signoutConfirm')+' Tap Logout again to confirm.','error')}}
+function signOut(){try{apCloseAllModals()}catch(e){}apFamilyModalOpen=false;apProfileModalOpen=false;apOwnerCenterOpen=false;apDrawerOpen=false;window._instantProfile=null;document.body.classList.remove('modalOpen');session=null;apOwnerData=null;apAuthEmail='';apPendingRoute=null;localStorage.removeItem('ap_session');localStorage.removeItem('ap_token');authMode='signin';page='home';period='daily';['hubDrawer','pricingModal','paidGuardModal','profileModal','familyModal','helpModal','authPromptModal','editProfileModal','termsModal'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=''});const u=document.getElementById('apUpdateSection');if(u&&!/[?&]update=1(&|#|$)/.test(location.search))u.remove();const p=document.getElementById('apUpdatePrompt');if(p)p.remove();histReplace();render();scrollTo(0,0)}
+function panchangaCard(){const pa=panchanga(new Date());return `<div class="card" id="panchangaCard"><h2>${t('panchanga')}</h2><p class="muted">${digits(fmtISTDate(new Date()))} (IST)</p><table><tr><td>${t('tithi')}</td><td>${pa.tithi}</td></tr><tr><td>${t('nakshatra')}</td><td>${pa.nak} · ${padaPhrase(pa.pada)}</td></tr><tr><td>${t('yogaWord')}</td><td>${pa.yoga}</td></tr><tr><td>${t('karanaWord')}</td><td>${pa.karana}</td></tr><tr><td>${vedicLabel('sunrise')}</td><td>${pa.sunrise} (${esc(pa.coords.name)})</td></tr><tr><td>${vedicLabel('sunset')}</td><td>${pa.sunset}</td></tr><tr><td>${t('rahu')}</td><td>${pa.rahu}</td></tr><tr><td>${t('yamaganda')}</td><td>${pa.yamaganda}</td></tr><tr><td>${t('gulika')}</td><td>${pa.gulika}</td></tr><tr><td>${t('favourableTime')}</td><td>${pa.favourable}</td></tr><tr><td>${apf('abhijit')}</td><td>${pa.abhijit}${pa.abhijitAvoid?' <span class="muted">(traditionally avoided on Wednesday)</span>':''}</td></tr></table></div>`}
+function quickRashiPreview(v){const el=document.getElementById('quickRashiOut');if(!el||v==='')return;const janma=+v,tr=transits(new Date(),janma),pa=panchanga(new Date());el.innerHTML=`<b>${rashiName(janma)}</b> · ${t('todayMoon')}: ${rashiName(tr.Moon.rashi)} · ${nakName(tr.Moon.nak)} · ${housePhrase(tr.Moon.house)}<br><span class="muted">${t('tithi')}: ${pa.tithi} · ${t('favourableTime')}: ${pa.favourable}</span>`}
+function welcomePage(){const signup=authMode=='signup';const needPw=!!(session&&!localStorage.getItem('ap_token'));
+return `<section class="authGate"><div class="card authCard" id="authCard"><img src="logo.jpg" alt="AstroPulse" style="width:84px;height:84px;border-radius:20px">
+<h1>${signup?authTxt('create'):t('welcome')}</h1><p>${needPw?t('signinContinueNote'):authTxt('note')}</p>
+<div class="tabs"><button class="${!signup?'on':''}" onclick="setAuthMode('signin')">${t('signin')}</button><button class="${signup?'on':''}" onclick="setAuthMode('signup')">${authTxt('create')}</button></div>
+<div style="text-align:left">${signup?`<label>${htxt('fullName')}</label><input id="suName" autocomplete="name" placeholder="${htxt('fullNamePh')}">`:''}
+<label>${authTxt('contact')}</label><input id="email" type="text" inputmode="email" value="${esc(apAuthEmail||(needPw?(session.identifier||session.email):''))}" autocomplete="username" placeholder="${authTxt('contactPh')}">
+<label>${t('password')}</label><input id="pw" type="password" value="" autocomplete="${signup?'new-password':'current-password'}" placeholder="${t('yourPassword')}">
+${signup?`<div class="profileGrid"><div><label>${htxt('birthDate')}</label><input id="suDob" type="date"></div><div><label>${htxt('birthTime')}</label><input id="suTime" type="time">${unknownTimeCheck('suUnknown',false,false)}</div></div><div class="birthPlaceLabel">${htxt('birthPlace')}</div>${placeSelectorHTML({city:'Bangalore',state:'Karnataka',country:'India'},false)}`:''}</div>
+${signup?`${typeof apTermsCheckboxHTML=='function'?apTermsCheckboxHTML('apTermsSignup'):''}<button onclick="signUp(this)">${authTxt('create')}</button>`:`<button onclick="signIn(this)">${t('signin')}</button>`}
+<p><button type="button" class="helpFooterLink" onclick="openTermsModal()">${typeof gdt=='function'?gdt('viewTerms'):'* Terms & Conditions'}</button></p>
+</div></section>`}
+function profileSetupPrompt(){return `<section class="card profileSetupPrompt"><h2>${apm('setupProfile')}</h2><p class="muted">${t('checkDetails')}</p><button type="button" onclick="openProfileModal()">${apm('setupProfile')}</button></section>`}
+async function saveProfile(btn){btn=btn||event?.currentTarget;const termsAt=(typeof apRequireTerms=='function')?apRequireTerms('apTermsProfile'):new Date().toISOString();if(!termsAt)return;const name=(document.getElementById('pn')?.value||'').trim(),dob=document.getElementById('pd')?.value||'';if(!name||!dob){showToast(t('fillProfile'),'error');return}if(btn&&setButtonBusy(btn,true,busyLabel(0))===false)return;const unknown=!!document.getElementById('put')?.checked;const timeVal=document.getElementById('pt')?.value||'';const cityVal=(document.getElementById('pc')?.value||'').trim()||'Bangalore';const a=acct();const _place=resolvePlace({city:cityVal,state:document.getElementById('pstate')?.value||'Karnataka',country:document.getElementById('pcountry')?.value||'India'});a.profile={name,gender:document.getElementById('pg')?.value||'',dob,time:(unknown||!timeVal)?'12:00':timeVal,unknownTime:unknown||!timeVal,city:_place.city||'Bangalore',state:_place.state||'Karnataka',country:_place.country||'India',lat:_place.lat,lon:_place.lon,tz:_place.tz,relation:(a.profile&&a.profile.relation)||'',termsAcceptedAt:termsAt,updatedAt:Date.now()};setAcct(a);queueProfileSync(a.profile);apProfileEditOpen=false;if(typeof closeProfileModal=='function')closeProfileModal();if(apPendingRoute)consumePendingRoute('home');else navTo('home');try{if(typeof recalculateAllAstroPulseSections=='function')await recalculateAllAstroPulseSections(a.profile);showToast((typeof apRecalcToast=='function'?apRecalcToast():t('save'))+' ✓','success')}catch(e){showToast(t('fillProfile'),'error')}setTimeout(()=>{syncAccount(false)},50)}
+async function blockAcct(e,blocked){try{apOwnerData=await api('block',{email:e,blocked})}catch(err){showToast(t('serverError'))}render()}
+async function approvePay(order,ok){try{apOwnerData=await api('approve',{order,ok})}catch(err){showToast(t('serverError'))}render()}
+let payPlan='',payAmt=0,payOrder='';
+function pay(plan,amt){payPlan=plan;payAmt=amt;payOrder='AP'+Date.now().toString(36).toUpperCase();navTo('pay')}
+function payPage(){const _plan=AP_PLAN_UI.find(x=>x.id==payPlan);return `<div class="card"><h1>${fmt('payTitle',{amt:num(payAmt),plan:planLabel(payPlan)})}</h1>${_plan?`<p><span class="planBadge">${htxt(_plan.name)}</span> · ${htxt('validity')}: ${htxt(_plan.validity)}</p><ul>${_plan.features.map(f=>`<li>✓ ${htxt(f)}</li>`).join('')}</ul>`:''}<p>${t('orderId')}: <b>${payOrder}</b></p>
+<img class="qr" src="qr.png" alt="${t('qrAlt')}"><p style="text-align:center">${t('payee')}: <b>LAKSHMANA H V</b><br>${t('upiId')}: <b>astropulse.in@ybl</b> <button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText('astropulse.in@ybl');showToast(t('upiCopied'))">${t('copy')}</button></p>
+<p class="muted">${fmt('payNote',{amt:num(payAmt)})}</p>
+<label>${t('senderName')}</label><input id="sender">
+<label>${t('utr')}</label><input id="utr">
+<label>${t('contactEmail')}</label><input id="cemail" type="email">
+<label>${t('screenshot')}</label><input id="shot" type="file" accept="image/*">
+<div id="payFormBox"></div><button id="submitPayBtn" onclick="submitPay(this)">${t('submitProof')}</button>
+<p><a href="mailto:astropulseblr@gmail.com?subject=${encodeURIComponent('AstroPulse Payment '+payOrder)}&body=${encodeURIComponent('Plan: '+payPlan+'\nAmount: Rs '+payAmt+'\nOrder ID: '+payOrder+'\nUPI: astropulse.in@ybl\nPayee: LAKSHMANA H V\nSender name:\nUTR:\nPlease attach screenshot. Approval only in AstroPulse app.')}">${t('sendMailSelf')}</a></p>
+<button class="ghost" onclick="apBack()">${t('back')}</button></div>`}
+async function submitPay(btn){btn=btn||document.getElementById('submitPayBtn');const sender=(document.getElementById('sender')?.value||'').trim(),utr=(document.getElementById('utr')?.value||'').trim(),email=(document.getElementById('cemail')?.value||'').trim();
+if(utr.replace(/\s+/g,'').length<4){showInlineStatus('payFormBox',t('senderUtrRequired'),'error');document.getElementById('utr')?.focus();return}
+if(!session||!localStorage.getItem('ap_token')){showInlineStatus('payFormBox',t('pleaseAuth'),'error');return}
+if(btn&&setButtonBusy(btn,true,busyLabel(1))===false)return;
+try{
+const f=document.getElementById('shot')?.files?.[0];let shot='';
+if(f)shot=await compressImageFile(f,190*1024);
+const j=await api('submitPayment',{sender:sender||(acct().profile?.name||session.email),utr,email:email||session.email,plan:payPlan,order:payOrder,shot,device:navigator.userAgent.slice(0,160)});
+const a=acct();a.payments=a.payments||[];if(j.payment&&!a.payments.some(x=>x.order==j.payment.order))a.payments.push(j.payment);setAcct(a);
+const box=document.getElementById('payFormBox');if(box)box.innerHTML=`<div class="paySuccessCard"><h2>✓ Payment Proof Submitted</h2><p>Pending Owner Approval. Plan activates after Owner approves in AstroPulse.</p><p><b>${t('orderId')}: ${esc(payOrder)}</b></p></div>`;
+showToast('Payment Proof Submitted — Pending Owner Approval','success');
+syncAccount(false);
+setTimeout(()=>go('profile'),1600);
+}catch(err){
+if(err.code=='duplicate_utr')showInlineStatus('payFormBox',t('duplicateUtr'),'error');
+else showInlineStatus('payFormBox','Connection is slow. Your details are safe — please tap Submit again.','error');
+}finally{if(btn)setButtonBusy(btn,false)}}
+function render(){const saved={},savedChecked={};document.querySelectorAll('#app input,#app textarea,#app select,#profileModal input,#profileModal textarea,#profileModal select,#familyModal input,#familyModal textarea,#familyModal select').forEach(el=>{if(el.id&&el.type!='file'&&el.type!='password'){saved[el.id]=el.value;if(el.type=='checkbox')savedChecked[el.id]=el.checked}});
+applyChrome();nav();const el=document.getElementById('app');
+if(!isUserLoggedIn()){page='home';el.innerHTML=welcomePage()}
+else if(!acct().profile){if(page=='profile')page='home';el.innerHTML=profileSetupPrompt()}
+else{if(page=='profile')page='home';el.innerHTML=(page=='home'?home():page=='match'?matchPage():page=='ai'?aiPage():page=='pay'?payPage():page=='life'?lifePage():page=='tools'?toolsPage():page=='hub'?hubPage():page=='owner'?(session&&session.owner?ownerSection():home()):home())}
+if(typeof syncProfileModal=='function')syncProfileModal();
+if(typeof syncFamilyModal=='function')syncFamilyModal();
+Object.keys(saved).forEach(id=>{const n=document.getElementById(id);if(n&&n.type!='file'&&n.type!='password'&&saved[id]!==''&&n.value!==saved[id])n.value=saved[id];if(n&&n.type=='checkbox'&&id in savedChecked)n.checked=savedChecked[id]});if(/[?&]update=1(&|#|$)/.test(location.search)&&typeof apShowUpdateDownload=='function')setTimeout(apShowUpdateDownload,0)}
+let apHistReady=false,apScrollTimer=null;
+function routeState(scroll){return{ap:1,page:page,period:period,authMode:authMode,payPlan:(typeof payPlan!=='undefined'?payPlan:''),payAmt:(typeof payAmt!=='undefined'?payAmt:0),payOrder:(typeof payOrder!=='undefined'?payOrder:''),update:apIsUpdatePage(),scroll:(scroll===undefined?window.scrollY:scroll)}}
+function routeUrl(st){const scr=!isUserLoggedIn()?'welcome':st.page;let h='#/'+scr;
+if(scr=='home'&&st.period&&st.period!='daily')h+='?period='+st.period;
+if(scr=='welcome'&&st.authMode=='signup')h+='?auth=signup';
+return location.pathname+(st.update?'?update=1':'')+h}
+function histReplace(){try{const st=routeState();history.replaceState(st,'',routeUrl(st))}catch(e){}}
+function histSaveScroll(){try{const st=routeState();history.replaceState(st,'',routeUrl(st))}catch(e){}}
+function navTo(p,opts){opts=opts||{};if(!isUserLoggedIn()){try{apCloseAllModals()}catch(e){}authMode=opts.authMode=='signup'?'signup':authMode;page='home';apPendingRoute=null;histReplace();render();scrollTo(0,0);return}
+if(p!='profile')apCloseAllModals();if(p=='profile'){openProfileModal();return}histSaveScroll();
+page=p;if(page!='pay'&&!acct().profile){page='home';setTimeout(()=>{if(typeof openProfileModal=='function')openProfileModal()},0)}
+if(opts.period)period=opts.period;
+try{const st=routeState(0);if(opts.update)st.update=true;history.pushState(st,'',routeUrl(st))}catch(e){}
+render();scrollTo(0,0);
+if(opts.update&&typeof apShowUpdateDownload=='function')apShowUpdateDownload()}
+function setPeriod(x){if(!isUserLoggedIn()){navTo('home');return}if(x==period)return;histSaveScroll();period=x;try{const st=routeState(0);history.pushState(st,'',routeUrl(st))}catch(e){}render();scrollTo(0,0)}
+function setAuthMode(m){if(m==authMode)return;histSaveScroll();authMode=m;try{const st=routeState(0);history.pushState(st,'',routeUrl(st))}catch(e){}render()}
+function apBack(){if(history.length>1)history.back();else navTo('home')}
+function applyRoute(st){st=st||{};
+period=['daily','weekly','monthly','yearly'].includes(st.period)?st.period:'daily';
+authMode=st.authMode=='signup'?'signup':'signin';
+if(typeof payPlan!=='undefined'){payPlan=st.payPlan||payPlan;payAmt=st.payAmt||payAmt;payOrder=st.payOrder||payOrder}
+if(!isUserLoggedIn()){page='home'}else{page=['home','match','ai','pay','life','tools','hub','owner'].includes(st.page)?st.page:'home';if(page=='owner'&&!(session&&session.owner))page='home';
+if(page=='pay'&&!payOrder)page='home';
+if(page!='pay'&&!acct().profile)page='home'}
+render();if(isUserLoggedIn()&&(st.page=='profile'||!acct().profile)&&typeof openProfileModal=='function')openProfileModal();
+const sec=document.getElementById('apUpdateSection');
+if(st.update||apIsUpdatePage()){if(typeof apShowUpdateDownload=='function')apShowUpdateDownload()}
+else if(sec)sec.remove();
+scrollTo(0,st.scroll||0)}
+function parseHashRoute(){if(location.hash=='#profile'||location.hash=='#/profile')return{ap:1,page:'profile',period:'daily',authMode:'signin',update:apIsUpdatePage(),scroll:0};const m=location.hash.match(/^#\/(home|match|ai|pay|life|tools|hub|owner|welcome)(?:\?(.*))?$/);if(!m)return null;
+const q=new URLSearchParams(m[2]||'');
+return{ap:1,page:m[1]=='welcome'?'home':m[1],period:q.get('period')||'daily',authMode:q.get('auth')=='signup'?'signup':'signin',update:apIsUpdatePage(),scroll:0}}
+window.addEventListener('popstate',e=>{if(window.apHandlePopstate&&apHandlePopstate())return;let st=(e.state&&e.state.ap)?e.state:parseHashRoute();
+if(!st)st=routeState(0);
+applyRoute(st);
+if(!isUserLoggedIn())histReplace()});
+window.addEventListener('scroll',()=>{if(!apHistReady)return;clearTimeout(apScrollTimer);apScrollTimer=setTimeout(histSaveScroll,250)},{passive:true});
+(function initHistory(){const st=parseHashRoute();let apOpenProfileOnLoad=false;
+if(st){period=st.period;authMode=st.authMode;if(isUserLoggedIn()&&st.page=='profile'){page='home';apOpenProfileOnLoad=true}else if(isUserLoggedIn())page=st.page;else page='home';if(page=='pay')page='home';if(isUserLoggedIn()&&!acct().profile){page='home';apOpenProfileOnLoad=true}}
+try{history.replaceState(routeState(0),'',routeUrl(routeState(0)))}catch(e){}
+apHistReady=true;if(apOpenProfileOnLoad)setTimeout(()=>{if(typeof openProfileModal=='function')openProfileModal()},0)})();
+render();autoClaim().then(()=>syncAccount(true)).then(()=>flushProfileSyncQueue());
+function apInstalledVersion(){try{if(window.AstroAndroid&&typeof AstroAndroid.getInstalledVersionCode==='function'){const c=+AstroAndroid.getInstalledVersionCode();const n=(typeof AstroAndroid.getInstalledVersionName==='function')?String(AstroAndroid.getInstalledVersionName()||''):'';if(c>0||n)return{code:c||null,name:n}}}catch(e){}
+const m=navigator.userAgent.match(/AstroPulseAndroid\/([0-9.]+)(?:\s*\((\d+)\))?/);if(!m)return null;return{code:m[2]?+m[2]:(m[1]=='1.0'?4:0),name:m[1]}}
+function apInstalledCode(){const v=apInstalledVersion();return v?v.code:null}
+window.apDisplayVersion=function(){const v=apInstalledVersion();if(v&&v.name)return String(v.name);try{return String(localStorage.getItem('ap_web_version_live')||window.AP_WEB_VERSION||'7.0.1')}catch(e){return String(window.AP_WEB_VERSION||'7.0.1')}};
+function apIsAndroidApp(){return !!apInstalledVersion()}
+function apHideUpdateBanner(){try{document.querySelectorAll('#apUpdateSection,#apUpdatePrompt').forEach(el=>{el.style.setProperty('display','none','important');el.remove()})}catch(e){}}
+/* VERSION SEPARATION: webVersion (site-only, zero-click auto-update in
+   the WebView/browser) NEVER triggers the APK banner. The banner is
+   governed ONLY by the native APK version fields below. */
+function apNativeApkCode(j){if(!j)return 0;return +(j.latestNativeApkVersionCode||j.nativeApkVersionCode||j.latestVersionCode||0)}
+function apNativeApkName(j){if(!j)return '';return String(j.latestNativeApkVersionName||j.nativeApkVersionName||j.latestVersionName||'')}
+function apUpdateAlreadyInstalled(j){const v=apInstalledVersion();if(!v)return false;const nc=apNativeApkCode(j);if(v.code&&nc&&v.code>=nc)return true;const nn=apNativeApkName(j);if(!v.code&&v.name&&nn&&String(v.name)===nn)return true;return false}
+function apIsUpdatePage(){try{return new URLSearchParams(location.search).get('update')=='1'}catch(e){return /[?&]update=1/.test(location.search)}}
+async function apFetchVersion(){const r=await fastFetch('version.json?t='+Date.now(),{cache:'no-store',timeoutMs:4000});return r.json()}
+/* STRICT READY-ONLY UPDATE GATE: an update prompt / APK download button is
+   shown ONLY when releaseReady===true AND the live APK URL answers HEAD 200
+   with a binary package-archive Content-Type (never text/html) and a
+   Content-Length > 1MB exactly equal to apkSizeBytes, with a SHA-256 on
+   record. Any failure hides the prompt/button completely. */
+let apReleaseVerified=null,apReleaseVerifyInFlight=null;
+function apDedupeUpdateBanners(){['apUpdateSection','apUpdatePrompt'].forEach(id=>{const els=document.querySelectorAll('#'+id);for(let i=1;i<els.length;i++)els[i].remove()})}
+async function apVerifyRelease(j){
+try{
+ if(!j||j.releaseReady!==true)return false;
+ if(!(j.apkSizeBytes>1000000))return false;
+ if(!/^[0-9a-f]{64}$/i.test(j.apkSha256||''))return false;
+ const url=j.apkUrl||j.downloadUrl;if(!url)return false;
+ const key=url+'|'+j.apkSizeBytes+'|'+j.apkSha256;
+ if(apReleaseVerified&&apReleaseVerified.key===key)return apReleaseVerified.ok;
+ if(apReleaseVerifyInFlight&&apReleaseVerifyInFlight.key===key)return apReleaseVerifyInFlight.promise;
+ const promise=(async()=>{const r=await fastFetch(url,{method:'HEAD',cache:'no-store',timeoutMs:6000});
+ const ct=(r.headers.get('content-type')||'').toLowerCase();
+ const len=+(r.headers.get('content-length')||0);
+ const ok=r.ok&&ct.indexOf('text/html')<0&&ct.indexOf('application/vnd.android.package-archive')>=0&&len>1000000&&len===j.apkSizeBytes;
+ apReleaseVerified={key,ok};return ok;})();
+ apReleaseVerifyInFlight={key,promise};
+ try{return await promise}finally{if(apReleaseVerifyInFlight&&apReleaseVerifyInFlight.promise===promise)apReleaseVerifyInFlight=null}
+}catch(e){return false}}
+async function apGateHelpDownload(){
+ try{
+  const card=document.querySelector('.helpDownloadCard');if(!card||card.dataset.apGateOk||card.dataset.apGateBusy)return;card.dataset.apGateBusy='1';card.style.display='none';
+  const j=await apFetchVersion();
+  const ok=await apVerifyRelease(j);
+  delete card.dataset.apGateBusy;card.style.display=ok?'':'none';if(ok)card.dataset.apGateOk='1';
+  if(ok){card.querySelectorAll('button').forEach(b=>{b.dataset.apkUrl=(j.apkUrl||j.downloadUrl);b.dataset.apkVersion=apNativeApkName(j);b.dataset.apkCode=apNativeApkCode(j)});window.__apLatestNativeCode=apNativeApkCode(j);window.__apLatestNativeName=apNativeApkName(j)}
+ }catch(e){const card=document.querySelector('.helpDownloadCard');if(card){delete card.dataset.apGateBusy;card.style.display='none'}}}
+setInterval(()=>{if(document.querySelector('.helpDownloadCard'))apGateHelpDownload()},5000);
+let apUpdateDownloadInFlight=false;
+async function apShowUpdateDownload(){if(!apIsUpdatePage())return;if(!apIsAndroidApp()){apHideUpdateBanner();return}apDedupeUpdateBanners();if(document.getElementById('apUpdateSection')||apUpdateDownloadInFlight)return;apUpdateDownloadInFlight=true;try{
+let j=null;try{j=await apFetchVersion()}catch(e){}
+if(!j||j.releaseReady!==true||apUpdateAlreadyInstalled(j)||!(apNativeApkCode(j)>(apInstalledCode()||0))){apHideUpdateBanner();return}if(!(await apVerifyRelease(j)))return; /* unverified: show nothing */
+const d=document.createElement('div');d.id='apUpdateSection';
+d.style.cssText='margin:12px;padding:20px;background:#141d52;border:3px solid #f2c94c;border-radius:18px;color:#f5edd8;box-shadow:0 0 0 4px rgba(242,201,76,.35),0 10px 30px #000;text-align:center;position:relative;z-index:9998';
+let head='New AstroPulse update available',ready='Latest version '+(apNativeApkName(j)||'')+' is ready. Download and install the updated app. No uninstall needed \u2014 install over the old app.',dl='Update & Install App (v'+(apNativeApkName(j)||'7.0')+')';
+try{head=t('updateAvailable')||head;ready=fmt('updateReady',{version:digits(apNativeApkName(j)||'')})||ready;if(typeof htxt=='function'){const a=htxt('appUpdateInstallApp');if(a&&a!=='appUpdateInstallApp')dl=a+' (v'+(apNativeApkName(j)||'7.0')+')'}}catch(e){}
+d.innerHTML='<b style="color:#f2c94c;font-size:20px">'+head+'</b><p>'+ready+'</p>'
++'<button id="apUpdateDownload" type="button" style="font-size:18px;padding:14px 22px;outline:3px solid #f2c94c;outline-offset:3px" onclick="return apDownloadApk(this,\''+(j.apkUrl||j.downloadUrl)+'\',\''+apNativeApkName(j)+'\')">'+dl+'</button>';
+apDedupeUpdateBanners();if(document.getElementById('apUpdateSection'))return;
+const app=document.getElementById('app');
+if(app&&app.parentNode)app.parentNode.insertBefore(d,app);else document.body.appendChild(d);
+apDedupeUpdateBanners();
+try{d.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}finally{apUpdateDownloadInFlight=false}}
+let apUpdatePromptInFlight=false;
+async function apCheckUpdate(){if(!isUserLoggedIn())return;if(apIsUpdatePage())return;apDedupeUpdateBanners();if(document.getElementById('apUpdatePrompt')||apUpdatePromptInFlight)return;const installedCode=apInstalledCode();if(installedCode===null){apHideUpdateBanner();return}apUpdatePromptInFlight=true;
+try{const j=await apFetchVersion();
+if(!apIsAndroidApp()||j.releaseReady!==true||apUpdateAlreadyInstalled(j)||!(apNativeApkCode(j)>installedCode)){apHideUpdateBanner();return}
+if(!(await apVerifyRelease(j)))return; /* never prompt for unverified APK */
+const later=+localStorage.getItem('ap_update_later_until')||0;
+if(Date.now()<later)return;
+apDedupeUpdateBanners();if(document.getElementById('apUpdatePrompt'))return;
+const d=document.createElement('div');d.id='apUpdatePrompt';
+d.style.cssText='position:fixed;top:76px;left:12px;right:12px;z-index:9999;background:#141d52;border:2px solid #f2c94c;border-radius:16px;padding:16px;color:#f5edd8;box-shadow:0 10px 30px #000';
+d.innerHTML='<b style="color:#f2c94c">'+t('updateAvailable')+'</b><p>'+fmt('updatePrompt',{version:digits(apNativeApkName(j))})+'</p><button id="apUpdateNow">'+t('updateNow')+'</button> <button class="ghost" id="apLater">'+t('later')+'</button>';
+document.body.appendChild(d);apDedupeUpdateBanners();
+document.getElementById('apUpdateNow').onclick=()=>{d.remove();navTo(page,{update:true})};
+document.getElementById('apLater').onclick=()=>{localStorage.setItem('ap_update_later_until',Date.now()+10*60*1000);d.remove()};
+}catch(e){}finally{apUpdatePromptInFlight=false}}
+try{sessionStorage.removeItem('ap_update_later')}catch(e){}
+/* ZERO-CLICK WEB UPDATE: this page's web version. On launch/resume we
+   silently compare it with the live webVersion; if a newer web build is
+   deployed we reload once in the background (index.html is served
+   no-cache, must-revalidate, so the reload always gets the newest site).
+   No banner, no download prompt — webVersion changes NEVER show the APK
+   update banner. A session guard prevents any reload loop. */
+const AP_WEB_VERSION='7.0.1';window.AP_WEB_VERSION=AP_WEB_VERSION;
+function apWebVerCmp(a,b){const pa=String(a||'0').split('.'),pb=String(b||'0').split('.');for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(+pa[i]||0)-(+pb[i]||0);if(d)return d}return 0}
+let apWebCheckAt=0;
+async function apSilentWebUpdateCheck(){try{
+ if(Date.now()-apWebCheckAt<30000)return;apWebCheckAt=Date.now();
+ const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName||''))return; /* never interrupt typing */
+ let j=null;try{const r=await fastFetch(window.apApi('/api/backend?action=getReleaseInfo&t='+Date.now()),{cache:'no-store',timeoutMs:4000});j=await r.json()}catch(e){}
+ if(!j||!j.webVersion){try{j=await apFetchVersion()}catch(e){}}
+ if(!j||!j.webVersion)return;
+ try{localStorage.setItem('ap_web_version_live',String(j.webVersion))}catch(e){}
+ if(apWebVerCmp(j.webVersion,AP_WEB_VERSION)>0){
+  let guard='';try{guard=sessionStorage.getItem('ap_web_reloaded_for')||''}catch(e){}
+  if(guard===String(j.webVersion))return;
+  try{sessionStorage.setItem('ap_web_reloaded_for',String(j.webVersion))}catch(e){}
+  location.reload();
+ }
+}catch(e){}}
+apSilentWebUpdateCheck();setInterval(apSilentWebUpdateCheck,300000);
+apShowUpdateDownload();setInterval(()=>{if(apIsUpdatePage()&&!document.getElementById('apUpdateSection'))apShowUpdateDownload()},3000);
+apCheckUpdate();setInterval(apCheckUpdate,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){apSilentWebUpdateCheck();apCheckUpdate();if(apIsUpdatePage())apShowUpdateDownload()}});window.addEventListener('focus',()=>{apSilentWebUpdateCheck();apCheckUpdate();if(apIsUpdatePage())apShowUpdateDownload()});
+</script><script src="/yoga-timeline.js?v=6.2.0"></script><script src="/gandanta-terms.js?v=6.5.0"></script><script src="/gandanta-caution.js?v=6.5.0"></script><script src="/gandanta-caution-b.js?v=6.5.0"></script><script src="/gandanta-caution-c.js?v=6.5.0"></script><script src="/gandanta-past-lang.js?v=6.5.0"></script><script src="/gandanta.js?v=6.5.0"></script><script src="/apk-download.js?v=7.0.1"></script><script src="/dasha-timeline.js?v=6.8.0"></script><script src="/mockup.js?v=6.8.0"></script><script src="/ai.js?v=5.4.0"></script><script src="/downloads.js?v=4.7.0"></script><script src="/pdf-download.js?v=4.0.0"></script><script src="/book.js?v=6.1.0"></script><script src="/book-b.js?v=6.1.0"></script><script src="/greeting-lang.js?v=4.0.0"></script><script src="/greeting.js?v=6.1.0"></script><script src="/ui-polish.js?v=6.6.0"></script></body></html>

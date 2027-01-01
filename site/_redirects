@@ -1,0 +1,4 @@
+/AstroPulse.apk https://astropulseblr.vercel.app/AstroPulse.apk 302
+/downloads/* https://astropulseblr.vercel.app/downloads/:splat 302
+/logo.jpg https://astropulseblr.vercel.app/logo.jpg 302
+/qr.png https://astropulseblr.vercel.app/qr.png 302
