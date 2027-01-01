@@ -276,7 +276,7 @@ if(apHubSection=='matching'&&apMatchSys!='ashtakoota'&&!hasPaidTier('level2'))ap
 const body=apHubSection=='reports'?reportsHTML():apHubSection=='matching'?matchingHTML():apHubSection=='pathfinder'?pathfinderHTML():apHubSection=='festivals'?festivalsHTML():apHubSection=='global'?globalHTML():toolsPage();
 const title=(sections.find(x=>x[0]==apHubSection)||[])[1]||hub('explore');
 return `<div class="toolBackRow"><button type="button" class="ghost" onclick="closeHubSection()">← ${t('back')}</button><h1>✦ ${title}</h1></div>${apHubSection=='tools'?body:`<div class="card">${body}</div>`}`}
-function hubHomeCard(){return `<button type="button" onclick="apHubSection='';navTo('hub')">${hub('allTools')}</button>`}
+function hubHomeCard(){return `<button type="button" onclick="openAllTools()">${hub('allTools')}</button>`}
 
 function globalHTML(){const p=profile();if(!p)return `<p class="muted">${t('fillProfile')}</p>`;
 const c=chart(p);return clickRow(apg('settings'),chartSettingsCard())+clickRow(apg('western'),westernCard(p))+clickRow(apg('moonPhase'),moonTarotCard(p))+clickRow(apg('divisional'),divisionalCard(p,c))+clickRow(hub('chineseZodiac'),`<p class="muted">${hub('chineseZodiacNote')}</p><button onclick="setHubSection('reports')">${hub('reports')}</button>`)}

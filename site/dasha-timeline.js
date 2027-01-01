@@ -69,14 +69,14 @@ function dtMahaCard(d,maha,open){
   +'<span class="ytlDates">'+dtDate(maha.start)+' → '+dtDate(maha.end)+'</span></summary>'
   +'<div class="ytlBody dtBody">'+dtAntarRows(maha,false,now)+'</div></details>';
 }
-let apDashaTab='active';
+let apDtTab='active';
 function dtListHTML(d){
- if(apDashaTab=='full'){
+ if(apDtTab=='full'){
   return '<h3>'+dtEsc(dtl('full'))+'</h3>'+d.periods.map(m=>dtMahaCard(d,m,m===d.current)).join('');
  }
  const nextAntars=d.antars.filter(x=>x.start.getTime()>d.now);
  const upcoming=d.periods.filter(x=>x.start.getTime()>d.now);
- if(apDashaTab=='coming'){
+ if(apDtTab=='coming'){
   return '<h3>'+dtEsc(dtl('nextAntars'))+'</h3><div class="dtCardBox">'+(nextAntars.length?nextAntars.map(x=>'<div class="dtSubRow"><span>'+dtEsc(planetName(x.lord))+' '+dtEsc(dtl('antar'))+'</span><span class="dtDates">'+dtDate(x.start)+' → '+dtDate(x.end)+'</span></div>').join(''):'')+'</div>'
    +'<h3>'+dtEsc(dtl('upcomingMaha'))+'</h3>'+upcoming.map(m=>dtMahaCard(d,m,false)).join('');
  }
@@ -102,13 +102,13 @@ function dtRenderBody(){
   const d=dtCompute(p);
   const tabs=[['active',dtl('activeNext')],['coming',dtl('coming')],['full',dtl('full')]];
   body.innerHTML=dtBannerHTML(d)
-   +'<div class="ytlTabs">'+tabs.map(t=>'<button type="button" class="ytlTab'+(apDashaTab==t[0]?' on':'')+'" onclick="setDashaTab(\''+t[0]+'\')">'+dtEsc(t[1])+'</button>').join('')+'</div>'
+   +'<div class="ytlTabs">'+tabs.map(t=>'<button type="button" class="ytlTab'+(apDtTab==t[0]?' on':'')+'" onclick="setDtTab(\''+t[0]+'\')">'+dtEsc(t[1])+'</button>').join('')+'</div>'
    +'<div id="dtList">'+dtListHTML(d)+'</div>'+(typeof apLegalNote=='function'?apLegalNote():'');
  }catch(e){try{console.warn('Dasha render',e)}catch(_){}
   body.innerHTML='<p class="muted">'+dtEsc(dtl('profile'))+'</p>'+(typeof apLegalNote=='function'?apLegalNote():'');
  }
 }
-function setDashaTab(tab){apDashaTab=tab;dtRenderBody()}
+function setDtTab(tab){apDtTab=tab;dtRenderBody()}
 function openDashaTimeline(){
  let el=document.getElementById('dashaTimelineModal');
  if(!el){el=document.createElement('div');el.id='dashaTimelineModal';document.body.appendChild(el)}
