@@ -15,19 +15,19 @@
    application/vnd.android.package-archive, 1572661 bytes, SHA-256 on
    record in /api/backend getReleaseInfo (releaseReady:true). No GitHub
    Release asset exists yet, so do NOT point this at github.com. */
-const AP_VERIFIED_APK_URL='https://astropulseblr.pages.dev/AstroPulse-v7.1.apk';
-const AP_VERIFIED_APK_VERSION='7.1';
-const AP_VERIFIED_APK_CODE=62;
-const AP_VERIFIED_APK_SHA256='26c50be3e6d388bddf1ee76424a157327791db042c227e0d518f070d823abc78';
-const AP_VERIFIED_APK_SIZE=1584973;
-const AP_APK_HOST='https://astropulseblr.pages.dev'; /* interim verified binary host until astropulsema deploy serves v7.1; revert then */
+const AP_VERIFIED_APK_URL='https://astropulsema.vercel.app/AstroPulse-v7.2.apk';
+const AP_VERIFIED_APK_VERSION='7.2';
+const AP_VERIFIED_APK_CODE=63;
+const AP_VERIFIED_APK_SHA256='b9cf2c54d1778044c4ed2e5a792a617d98dde9b45d0e5f8127986a2472314ab4';
+const AP_VERIFIED_APK_SIZE=1584949;
+const AP_APK_HOST='https://astropulsema.vercel.app'; /* verified direct APK host (200, exact size/SHA) */
 function apAbsApkUrl(url){
  try{
   if(!url)return AP_VERIFIED_APK_URL;
   const u=new URL(String(url),AP_APK_HOST+'/');
   if(u.protocol!=='https:')return AP_VERIFIED_APK_URL;
   /* pages.dev does not host APK binaries; never download from there. */
-  if(/astropulsema\.vercel\.app$/i.test(u.hostname)&&/AstroPulse-v7\.1\.apk$/.test(u.pathname))return AP_VERIFIED_APK_URL;
+  if(/AstroPulse-v7\.1\.apk$/.test(u.pathname))return AP_VERIFIED_APK_URL; /* old stamped v7.1 URL -> latest verified */
   return u.href;
  }catch(e){return AP_VERIFIED_APK_URL}}
 let apApkBtn=null,apApkVersion='',apApkSafetyTimer=null;
