@@ -1,0 +1,77 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://astropulseblr.vercel.app/api/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/AstroPulse.apk",
+      "destination": "https://astropulseblr.vercel.app/AstroPulse.apk",
+      "permanent": false
+    },
+    {
+      "source": "/AstroPulse-v6.9.apk",
+      "destination": "https://astropulseblr.vercel.app/AstroPulse-v6.9.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/:path*",
+      "destination": "https://astropulseblr.vercel.app/downloads/:path*",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
