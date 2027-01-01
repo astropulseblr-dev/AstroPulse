@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>AstroPulse — Daily Horoscope & Kundali Match</title><meta name="description" content="AstroPulse Indian daily horoscope, Rashi, Nakshatra, Panchanga and Kundali Match.">
-<link rel="preconnect" href="https://astropulseblr.vercel.app" crossorigin><link rel="dns-prefetch" href="https://astropulseblr.vercel.app"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><meta name="theme-color" content="#fbf6ec"><meta name="ap-ui-version" content="3.1.0-guardian"><script>try{window.AP_API_BASE=(location.hostname.endsWith(".pages.dev")?"https://astropulseblr.vercel.app":"");window.apApi=function(p){return window.AP_API_BASE+p};document.documentElement.dataset.theme=localStorage.getItem("ap_theme")||"imperial"}catch(e){document.documentElement.dataset.theme="imperial"}
+<link rel="preconnect" href="https://astropulseblr.vercel.app" crossorigin><link rel="dns-prefetch" href="https://astropulseblr.vercel.app"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><meta name="theme-color" content="#fbf6ec"><meta name="ap-ui-version" content="3.1.0-guardian"><script>try{window.AP_API_BASE="" /* same-origin: pages.dev proxies /api/* to Vercel (zero CORS); Vercel/Android relative */;window.apApi=function(p){return window.AP_API_BASE+p};document.documentElement.dataset.theme=localStorage.getItem("ap_theme")||"imperial"}catch(e){document.documentElement.dataset.theme="imperial"}
 try{var _s=JSON.parse(localStorage.getItem("ap_session")||"null");if(!(_s&&_s.email&&localStorage.getItem("ap_token")))document.documentElement.classList.add("apAuthLocked")}catch(e){document.documentElement.classList.add("apAuthLocked")}
 try{if(localStorage.getItem("ap_ui_version")!=="3.1.0"){localStorage.setItem("ap_ui_version","3.1.0");if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).catch(()=>{})}}catch(e){}</script>
 <link rel="stylesheet" href="style.css?v=7.0.4"></head><body>
@@ -691,7 +691,7 @@ try{sessionStorage.removeItem('ap_update_later')}catch(e){}
    no-cache, must-revalidate, so the reload always gets the newest site).
    No banner, no download prompt — webVersion changes NEVER show the APK
    update banner. A session guard prevents any reload loop. */
-const AP_WEB_VERSION='7.0.6';window.AP_WEB_VERSION=AP_WEB_VERSION;
+const AP_WEB_VERSION='7.0.7';window.AP_WEB_VERSION=AP_WEB_VERSION;
 function apWebVerCmp(a,b){const pa=String(a||'0').split('.'),pb=String(b||'0').split('.');for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(+pa[i]||0)-(+pb[i]||0);if(d)return d}return 0}
 let apWebCheckAt=0;
 async function apSilentWebUpdateCheck(){try{
