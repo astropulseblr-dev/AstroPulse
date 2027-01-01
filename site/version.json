@@ -10,7 +10,7 @@
  "apkSizeBytes": 1572661,
  "releaseReady": true,
  "notes": "Web 7.0.6: update gate trusts server-verified release metadata only (no client HEAD/fetch of apkUrl, no CORS gate); Help shows Web/App/Server diagnostic line. Live verified release v6.9/code60 releaseReady:true. Native v7.0/code61 pending scheduled Vercel deploy flip after live APK verification.",
- "webVersion": "7.0.7",
+ "webVersion": "7.0.8",
  "nativeApkVersionName": "6.9",
  "nativeApkVersionCode": 60,
  "latestNativeApkVersionName": "6.9",
