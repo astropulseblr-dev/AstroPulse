@@ -625,22 +625,19 @@ async function apFetchVersion(){/* Release metadata: ABSOLUTE Vercel backend fir
 let apReleaseVerified=null,apReleaseVerifyInFlight=null;
 function apDedupeUpdateBanners(){['apUpdateSection','apUpdatePrompt'].forEach(id=>{const els=document.querySelectorAll('#'+id);for(let i=1;i<els.length;i++)els[i].remove()})}
 async function apVerifyRelease(j){
+/* TRUST-METADATA GATE (no client HEAD/fetch of apkUrl): cross-origin HEAD
+   from pages.dev is CORS-blocked and must never hide a verified release.
+   The server publishes releaseReady:true ONLY after verifying the live APK
+   binary (HEAD 200, package-archive type, exact size, SHA-256, PK magic,
+   apksigner) before flipping the flag, so complete metadata from a trusted
+   APK host is the verification. */
 try{
  if(!j||j.releaseReady!==true)return false;
  if(!(j.apkSizeBytes>1000000))return false;
  if(!/^[0-9a-f]{64}$/i.test(j.apkSha256||''))return false;
  const url=j.apkUrl||j.downloadUrl;if(!url)return false;
- const key=url+'|'+j.apkSizeBytes+'|'+j.apkSha256;
- if(apReleaseVerified&&apReleaseVerified.key===key)return apReleaseVerified.ok;
- if(apReleaseVerifyInFlight&&apReleaseVerifyInFlight.key===key)return apReleaseVerifyInFlight.promise;
- const promise=(async()=>{let ok=false;try{const r=await fastFetch(url,{method:'HEAD',cache:'no-store',timeoutMs:6000});
- const ct=(r.headers.get('content-type')||'').toLowerCase();
- const len=+(r.headers.get('content-length')||0);
- ok=r.ok&&ct.indexOf('text/html')<0&&ct.indexOf('application/vnd.android.package-archive')>=0&&len>1000000&&len===j.apkSizeBytes;
- }catch(e){/* Cross-origin HEAD from pages.dev is CORS-blocked until the Vercel CORS deploy lands; the metadata record itself (releaseReady:true + exact size + SHA-256, verified server-side before publishing) is the verification. Only trusted APK hosts qualify; a HEAD that ANSWERS with html/wrong size above still fails strict. */try{const h=new URL(url).hostname;ok=(h==='astropulseblr.vercel.app'||h==='github.com'||h.endsWith('.githubusercontent.com'))}catch(e2){ok=false}}
- apReleaseVerified={key,ok};return ok;})();
- apReleaseVerifyInFlight={key,promise};
- try{return await promise}finally{if(apReleaseVerifyInFlight&&apReleaseVerifyInFlight.promise===promise)apReleaseVerifyInFlight=null}
+ const u=new URL(url);if(u.protocol!=='https:')return false;
+ return u.hostname==='astropulseblr.vercel.app'||u.hostname==='github.com'||u.hostname.endsWith('.githubusercontent.com');
 }catch(e){return false}}
 async function apGateHelpDownload(){
  try{
@@ -651,6 +648,7 @@ async function apGateHelpDownload(){
      visible (a cross-origin HEAD from pages.dev can false-fail on CORS). */
   const j=await apFetchVersion();
   const ok=await apVerifyRelease(j);
+  try{const dg=card.querySelector('.apVersionDiag');if(dg){const iv=(typeof apInstalledVersion=='function')?apInstalledVersion():null;dg.textContent='\u{1F310} '+(window.AP_WEB_VERSION||'')+' \u00B7 \u{1F4F1} '+(iv?('v'+iv.name+(iv.code?' ('+iv.code+')':'')):'\u2014')+' \u00B7 \u2601\uFE0F v'+apNativeApkName(j)+' ('+apNativeApkCode(j)+') '+(j.releaseReady===true?'\u2713':'\u2014');dg.style.display='block'}}catch(e){}
   delete card.dataset.apGateBusy;card.style.display='';card.dataset.apGateOk='1';
   if(ok){card.querySelectorAll('button,a[data-apk-url]').forEach(b=>{b.dataset.apkUrl=(j.apkUrl||j.downloadUrl);b.dataset.apkVersion=apNativeApkName(j);b.dataset.apkCode=apNativeApkCode(j);if(b.tagName=='A'){b.href=(j.apkUrl||j.downloadUrl);b.setAttribute('download','AstroPulse-v'+apNativeApkName(j)+'.apk')}});window.__apLatestNativeCode=apNativeApkCode(j);window.__apLatestNativeName=apNativeApkName(j)}
  }catch(e){const card=document.querySelector('.helpDownloadCard');if(card){delete card.dataset.apGateBusy;card.style.display='';card.dataset.apGateOk='1'}}}
@@ -693,7 +691,7 @@ try{sessionStorage.removeItem('ap_update_later')}catch(e){}
    no-cache, must-revalidate, so the reload always gets the newest site).
    No banner, no download prompt — webVersion changes NEVER show the APK
    update banner. A session guard prevents any reload loop. */
-const AP_WEB_VERSION='7.0.5';window.AP_WEB_VERSION=AP_WEB_VERSION;
+const AP_WEB_VERSION='7.0.6';window.AP_WEB_VERSION=AP_WEB_VERSION;
 function apWebVerCmp(a,b){const pa=String(a||'0').split('.'),pb=String(b||'0').split('.');for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(+pa[i]||0)-(+pb[i]||0);if(d)return d}return 0}
 let apWebCheckAt=0;
 async function apSilentWebUpdateCheck(){try{
