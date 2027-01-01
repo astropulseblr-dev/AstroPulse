@@ -882,3 +882,11 @@ header .brand{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-col
 .dtCard{grid-column:1/-1;width:100%;max-width:100%;box-sizing:border-box}
 html[data-theme="cosmic"] .dtActive,html[data-theme="cosmic"] .dtCardBox,html[data-theme="cosmic"] .dtBox h3,html[data-theme="cosmic"] .dtBox h4{color:#FFFFFF}
 html[data-theme="cosmic"] .dtDates{color:#CBD5E1}
+
+/* Mobile bottom-nav overlay fix web 7.0.4: nav always on top of page content (modals/toasts stay above nav) */
+@media(max-width:899px){
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;padding-bottom:env(safe-area-inset-bottom)}
+main#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.aiAskBar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1}
+.jUnlockBar{bottom:calc(76px + env(safe-area-inset-bottom));z-index:999}
+}

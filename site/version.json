@@ -10,7 +10,7 @@
  "apkSizeBytes": 1580877,
  "releaseReady": false,
  "notes": "Web 7.0.3: Help & Support + Update Card unified triggerApkDownload, hard-wired verified absolute v6.9 APK URL (GitHub Release asset does not exist yet), visible download status, gate never hides Help card. Native v7.0/code61 still releaseReady:false until live APK verified.",
- "webVersion": "7.0.3",
+ "webVersion": "7.0.4",
  "nativeApkVersionName": "7.0",
  "nativeApkVersionCode": 61,
  "latestNativeApkVersionName": "7.0",
