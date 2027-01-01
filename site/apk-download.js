@@ -9,23 +9,23 @@
    Immediate "Starting download..." feedback; reset after 10s fallback /
    15s native no-progress. Manual tap only, no background downloads.
    APK URL is ALWAYS absolute: a relative path (e.g. /AstroPulse-v6.9.apk)
-   on astropulseblr.pages.dev would 404, so relative URLs are resolved
+   on astropulseblr.vercel.app would 404, so relative URLs are resolved
    against the verified APK host, never against the current page.
    Verified live release (2027-01-01): v6.9/code60 on Vercel, HTTP 200,
    application/vnd.android.package-archive, 1572661 bytes, SHA-256 on
    record in /api/backend getReleaseInfo (releaseReady:true). No GitHub
    Release asset exists yet, so do NOT point this at github.com. */
-const AP_VERIFIED_APK_URL='https://astropulseblr.vercel.app/AstroPulse-v6.9.apk';
-const AP_VERIFIED_APK_VERSION='6.9';
-const AP_VERIFIED_APK_CODE=60;
-const AP_APK_HOST='https://astropulseblr.vercel.app';
+const AP_VERIFIED_APK_URL='https://astropulsema.vercel.app/AstroPulse-v7.1.apk';
+const AP_VERIFIED_APK_VERSION='7.1';
+const AP_VERIFIED_APK_CODE=62;
+const AP_APK_HOST='https://astropulsema.vercel.app';
 function apAbsApkUrl(url){
  try{
   if(!url)return AP_VERIFIED_APK_URL;
   const u=new URL(String(url),AP_APK_HOST+'/');
   if(u.protocol!=='https:')return AP_VERIFIED_APK_URL;
   /* pages.dev does not host APK binaries; never download from there. */
-  if(/\.pages\.dev$/i.test(u.hostname))return AP_APK_HOST+u.pathname;
+  if(/\.pages\.dev$/i.test(u.hostname)&&u.pathname.indexOf('.apk')<0)return AP_APK_HOST+u.pathname;
   return u.href;
  }catch(e){return AP_VERIFIED_APK_URL}}
 let apApkBtn=null,apApkVersion='',apApkSafetyTimer=null;
@@ -69,7 +69,7 @@ function apShowDownloadLinkToast(url){
  document.body.appendChild(a);setTimeout(()=>{try{a.remove()}catch(e){}},20000);}catch(e){}}
 function apExternalApkDownload(url,version,btn){
  const abs=apAbsApkUrl(url);
- apSetApkStatus(btn||apApkBtn,apApkTxt('appDownloadStatusHint',"Starting download... If it doesn't start, long-press or open astropulseblr.pages.dev in Chrome.",version));
+ apSetApkStatus(btn||apApkBtn,apApkTxt('appDownloadStatusHint',"Starting download... If it doesn't start, long-press or open astropulsema.vercel.app in Chrome.",version));
  apShowDownloadLinkToast(abs);
  /* 1) system browser / new tab (old WebViews return null here) */
  let opened=null;
@@ -96,7 +96,7 @@ window.triggerApkDownload=function(btn,url,version){
    btn.dataset.apOrigText=btn.dataset.apOrigText||btn.textContent;
    btn.disabled=true;btn.style.pointerEvents='none';
    btn.textContent=apApkTxt('appStartingDownload','Starting download...',version);}
-  apSetApkStatus(btn,apApkTxt('appDownloadStatusHint',"Starting download... If it doesn't start, long-press or open astropulseblr.pages.dev in Chrome.",version));
+  apSetApkStatus(btn,apApkTxt('appDownloadStatusHint',"Starting download... If it doesn't start, long-press or open astropulsema.vercel.app in Chrome.",version));
   if(window.AstroAndroid&&typeof window.AstroAndroid.downloadAndInstallApk==='function'){
     /* New APK: 100% in-app download + automatic Install pop-up, no browser. */
     if(btn)btn.textContent=apApkTxt('appDownloadingWait','Downloading v'+version+'... Please wait',version);

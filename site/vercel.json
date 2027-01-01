@@ -2,21 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/AstroPulse-v7.1.apk",
+      "destination": "/api/download-apk"
+    },
+    {
+      "source": "/AstroPulse.apk",
+      "destination": "/api/download-apk"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://astropulseblr.vercel.app/api/:path*"
     }
   ],
   "redirects": [
-    {
-      "source": "/AstroPulse.apk",
-      "destination": "https://astropulseblr.vercel.app/AstroPulse.apk",
-      "permanent": false
-    },
-    {
-      "source": "/AstroPulse-v6.9.apk",
-      "destination": "https://astropulseblr.vercel.app/AstroPulse-v6.9.apk",
-      "permanent": false
-    },
     {
       "source": "/downloads/:path*",
       "destination": "https://astropulseblr.vercel.app/downloads/:path*",
@@ -73,5 +71,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/download-apk.js": {
+      "includeFiles": "apk-parts-v71/**"
+    }
+  }
 }
