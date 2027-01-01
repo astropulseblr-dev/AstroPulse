@@ -10,11 +10,15 @@
       "destination": "https://astropulseblr.vercel.app/logo.jpg"
     },
     {
-      "source": "/AstroPulse-v7.1.apk",
+      "source": "/AstroPulse.apk",
       "destination": "/api/download-apk"
     },
     {
-      "source": "/AstroPulse.apk",
+      "source": "/AstroPulse-v7.2.apk",
+      "destination": "/api/download-apk"
+    },
+    {
+      "source": "/AstroPulse-v7.1.apk",
       "destination": "/api/download-apk"
     },
     {
@@ -82,7 +86,7 @@
   ],
   "functions": {
     "api/download-apk.js": {
-      "includeFiles": "apk-parts-v71/**"
+      "includeFiles": "apk-parts-v72/**"
     }
   }
 }
